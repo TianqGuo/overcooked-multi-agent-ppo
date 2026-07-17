@@ -11,6 +11,7 @@
 set -e
 cd "$(dirname "$0")"
 ROOT="$(cd ../.. && pwd)"
+cd "${ROOT}"
 
 PYTHONPATH="${ROOT}" "${ROOT}/.venv/bin/python" "${ROOT}/ppo/train/train.py" "$@"
 
