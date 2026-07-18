@@ -52,6 +52,7 @@ Plots (see `plots/` for details):
 ./plots/training_curves/run.sh          # results/plots/training_curves.png
 ./plots/curriculum_comparison/run.sh    # results/plots/curriculum_comparison.png
 ./plots/event_metrics/run.sh            # results/plots/event_metrics.png
+./plots/curriculum_diagnostics/run.sh   # results/plots/curriculum_diagnostics.png
 ```
 
 For long runs, always background + redirect output so progress survives a
@@ -71,10 +72,15 @@ n_steps=2048, hidden_dim=128, update_epochs=4, minibatch_size=256`.
 | `cramped_room` | 5000 | **10.84** | learned smoothly, well above the >=7 target |
 | `coordination_ring` | 8000 | **9.87** | learned smoothly, well above the >=7 target |
 | `counter_circuit_o_1order` (cold start) | 10000 | **0.00** | never delivered a single soup -- see below |
-| `counter_circuit_o_1order` (curriculum, warm-started from `cramped_room`) | 10000 | **5.79** | broke through at episode 6740, see below |
+| `counter_circuit_o_1order` (curriculum, warm-started from `cramped_room`, chained extensions) | 19000 total | **~7.7-7.8** (plateau) | broke through at episode 6740, see below |
 
-See `results/plots/training_curves.png`, `curriculum_comparison.png`, and
-`event_metrics.png` for the visual versions of the above.
+![Training curves for all 3 layouts](results/plots/training_curves.png)
+
+![Cold start vs curriculum warm start](results/plots/curriculum_comparison.png)
+
+![Per-event metrics for all 3 layouts](results/plots/event_metrics.png)
+
+![Curriculum chain diagnostics: soups, entropy, policy loss, value loss](results/plots/curriculum_diagnostics.png)
 
 ### The counter_circuit_o_1order failure and the curriculum fix
 
@@ -92,14 +98,52 @@ sequence (agents hand items across a counter) than `cramped_room`.
 Curriculum warm-starting `counter_circuit_o_1order` from the completed
 `cramped_room` checkpoint (see `ablations/curriculum/`) fixed this, but not
 immediately: soup delivery stayed at zero until episode 6740 (~67% through
-the same 10000-episode budget), then climbed rapidly to a stable ~5.8
-soups/episode. The warm-started policy already had the individual sub-skills
-(pick up onion, carry, place in pot, pick up dish, deliver) from
-`cramped_room`; once random exploration produced one fully-coordinated
-success, PPO's policy gradient sharply reinforced that trajectory, producing
-the S-curve visible in `curriculum_comparison.png`. Still below `cramped_room`
-/ `coordination_ring` and a bit under the >=7 target -- currently extending
-this run to see if it keeps improving.
+the first 10000-episode budget), then climbed rapidly. The warm-started
+policy already had the individual sub-skills (pick up onion, carry, place in
+pot, pick up dish, deliver) from `cramped_room`; once random exploration
+produced one fully-coordinated success, PPO's policy gradient sharply
+reinforced that trajectory, producing the S-curve visible in
+`curriculum_comparison.png`.
+
+To check whether it would keep improving, the run was repeatedly extended --
+each extension warm-started from the previous extension's own
+`checkpoint_final.pt` (same mechanism as the original curriculum warm start,
+just chained), all using the same fixed hyperparameters:
+
+| Segment | Episodes | Cumulative episodes | Mean soups/ep (last 200 of segment) |
+|---|---|---|---|
+| Original curriculum run | 10000 | 10000 | 5.79 |
+| +1000 (extended) | 1000 | 11000 | 5.97 |
+| +1000 (extended2) | 1000 | 12000 | 6.49 |
+| +1000 (extended3) | 1000 | 13000 | 6.91 |
+| +1000 (extended4) | 1000 | 14000 | 7.07 |
+| +3000 (extended5) | 3000 | 17000 | 7.75 |
+| +2000 (extended6) | 2000 | 19000 | **7.76** |
+
+It kept climbing through 14000 episodes, crossed the >=7 target at
+extended4, then plateaued: extended5 (3000 episodes) and extended6 (2000
+episodes) both landed in the same ~7.4-7.8 band with no further trend (see
+the flat right-hand side of `curriculum_comparison.png` and the "Mean
+soups/episode" panel of `curriculum_diagnostics.png`). Policy entropy in
+that same diagnostics plot stabilizes around ~0.4 rather than collapsing
+further, consistent with the policy having settled into a genuine (not
+degenerate) equilibrium rather than still searching. Final result: **~7.7-7.8
+soups/episode**, comfortably above target, treated as this layout's ceiling
+under the current fixed hyperparameters.
+
+Note on `curriculum_diagnostics.png`: it only covers cumulative episodes
+11000-19000 (the `extended2`-`extended6` segments), because those were the
+only runs whose console output was redirected to a log file. The original
+10000-episode curriculum run (which contains the actual breakthrough at
+episode 6740) and the first `extended` run were launched without output
+redirection, so their per-update policy_loss/value_loss/entropy history was
+never captured -- only their per-episode soup counts survive, via
+`training_log.csv`, which is what `curriculum_comparison.png` uses instead.
+Same story for the primary cold-start runs (`cramped_room`,
+`coordination_ring`, `counter_circuit_o_1order` cold start): their console
+log (`log_file.txt`) was lost partway through this project, so no
+loss/entropy curves are available for them either -- only the per-episode
+event counts in `event_metrics.png`.
 
 ## Problems / troubleshooting
 
@@ -138,3 +182,17 @@ this run to see if it keeps improving.
   `overcooked_ai`, not the tiny 2-layer MLP's forward/backward pass. The
   venv's torch build is still CPU-only (`torch==2.4.1+cpu`); training
   continues to run with `--device cpu`.
+- **Lost console logs for some runs -> no loss/entropy plots for them** --
+  `train.py` only writes per-episode event counts to `training_log.csv`;
+  per-update `policy_loss`/`value_loss`/`entropy` only ever go to stdout, so
+  they only survive if stdout was redirected to a file. The primary
+  cold-start runs' console log (`log_file.txt`) was lost partway through
+  this project, and the original 10000-episode curriculum run plus its first
+  1000-episode extension were both launched without redirection. Net effect:
+  `curriculum_diagnostics.png` only covers the later, redirected segments
+  (cumulative episodes 11000-19000); no equivalent diagnostics plot exists
+  for the primary layouts or for the curriculum run's actual breakthrough
+  (episode 6740). Soup-delivery curves are unaffected since those come from
+  `training_log.csv`, which is always written regardless of console
+  redirection. Lesson applied going forward: always background + redirect
+  long runs (`> some_log.txt 2>&1`), as already noted above.
