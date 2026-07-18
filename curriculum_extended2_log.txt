@@ -1,0 +1,237 @@
+Warm-started from results/ablations/curriculum/counter_circuit_o_1order_extended/checkpoint_final.pt
+[counter_circuit_o_1order/shared] episodes=5/1000 mean_soups(last20)=6.80 policy_loss=-0.0005 value_loss=2.0799 entropy=0.446 elapsed=6s
+[counter_circuit_o_1order/shared] episodes=10/1000 mean_soups(last20)=6.50 policy_loss=0.0007 value_loss=4.3027 entropy=0.467 elapsed=11s
+[counter_circuit_o_1order/shared] episodes=15/1000 mean_soups(last20)=6.07 policy_loss=0.0017 value_loss=5.6810 entropy=0.438 elapsed=15s
+[counter_circuit_o_1order/shared] episodes=20/1000 mean_soups(last20)=5.80 policy_loss=0.0011 value_loss=6.3294 entropy=0.518 elapsed=18s
+[counter_circuit_o_1order/shared] episodes=25/1000 mean_soups(last20)=5.70 policy_loss=-0.0021 value_loss=6.3278 entropy=0.483 elapsed=23s
+[counter_circuit_o_1order/shared] episodes=30/1000 mean_soups(last20)=5.50 policy_loss=0.0036 value_loss=6.5339 entropy=0.488 elapsed=27s
+[counter_circuit_o_1order/shared] episodes=35/1000 mean_soups(last20)=5.85 policy_loss=-0.0018 value_loss=4.6790 entropy=0.451 elapsed=32s
+[counter_circuit_o_1order/shared] episodes=40/1000 mean_soups(last20)=6.15 policy_loss=0.0091 value_loss=4.9395 entropy=0.469 elapsed=37s
+[counter_circuit_o_1order/shared] episodes=46/1000 mean_soups(last20)=6.30 policy_loss=0.0005 value_loss=4.4268 entropy=0.450 elapsed=42s
+[counter_circuit_o_1order/shared] episodes=51/1000 mean_soups(last20)=6.25 policy_loss=0.0038 value_loss=5.7081 entropy=0.450 elapsed=45s
+[counter_circuit_o_1order/shared] episodes=56/1000 mean_soups(last20)=6.15 policy_loss=0.0009 value_loss=4.9896 entropy=0.465 elapsed=49s
+[counter_circuit_o_1order/shared] episodes=61/1000 mean_soups(last20)=6.25 policy_loss=-0.0003 value_loss=3.6226 entropy=0.428 elapsed=54s
+[counter_circuit_o_1order/shared] episodes=66/1000 mean_soups(last20)=6.25 policy_loss=0.0001 value_loss=3.9428 entropy=0.452 elapsed=58s
+[counter_circuit_o_1order/shared] episodes=71/1000 mean_soups(last20)=6.55 policy_loss=-0.0014 value_loss=2.6759 entropy=0.418 elapsed=63s
+[counter_circuit_o_1order/shared] episodes=76/1000 mean_soups(last20)=6.65 policy_loss=-0.0035 value_loss=3.7197 entropy=0.415 elapsed=68s
+[counter_circuit_o_1order/shared] episodes=81/1000 mean_soups(last20)=6.75 policy_loss=-0.0031 value_loss=2.9066 entropy=0.404 elapsed=73s
+[counter_circuit_o_1order/shared] episodes=87/1000 mean_soups(last20)=6.90 policy_loss=-0.0027 value_loss=3.3755 entropy=0.381 elapsed=76s
+[counter_circuit_o_1order/shared] episodes=92/1000 mean_soups(last20)=6.90 policy_loss=-0.0010 value_loss=4.7428 entropy=0.412 elapsed=81s
+[counter_circuit_o_1order/shared] episodes=97/1000 mean_soups(last20)=6.55 policy_loss=0.0011 value_loss=6.1345 entropy=0.439 elapsed=86s
+[counter_circuit_o_1order/shared] episodes=102/1000 mean_soups(last20)=6.50 policy_loss=-0.0034 value_loss=5.1676 entropy=0.384 elapsed=90s
+[counter_circuit_o_1order/shared] episodes=107/1000 mean_soups(last20)=6.40 policy_loss=-0.0052 value_loss=4.9506 entropy=0.382 elapsed=95s
+[counter_circuit_o_1order/shared] episodes=112/1000 mean_soups(last20)=6.30 policy_loss=0.0119 value_loss=4.9515 entropy=0.394 elapsed=100s
+[counter_circuit_o_1order/shared] episodes=117/1000 mean_soups(last20)=6.40 policy_loss=-0.0004 value_loss=6.7827 entropy=0.405 elapsed=104s
+[counter_circuit_o_1order/shared] episodes=122/1000 mean_soups(last20)=6.15 policy_loss=0.0025 value_loss=4.4130 entropy=0.382 elapsed=107s
+[counter_circuit_o_1order/shared] episodes=128/1000 mean_soups(last20)=6.15 policy_loss=0.0032 value_loss=6.6289 entropy=0.388 elapsed=111s
+[counter_circuit_o_1order/shared] episodes=133/1000 mean_soups(last20)=6.30 policy_loss=0.0000 value_loss=7.4554 entropy=0.375 elapsed=116s
+[counter_circuit_o_1order/shared] episodes=138/1000 mean_soups(last20)=6.15 policy_loss=0.0084 value_loss=7.7488 entropy=0.440 elapsed=121s
+[counter_circuit_o_1order/shared] episodes=143/1000 mean_soups(last20)=6.10 policy_loss=-0.0049 value_loss=5.1567 entropy=0.391 elapsed=125s
+[counter_circuit_o_1order/shared] episodes=148/1000 mean_soups(last20)=6.20 policy_loss=-0.0006 value_loss=4.2807 entropy=0.370 elapsed=130s
+[counter_circuit_o_1order/shared] episodes=153/1000 mean_soups(last20)=5.90 policy_loss=0.0045 value_loss=7.8536 entropy=0.404 elapsed=135s
+[counter_circuit_o_1order/shared] episodes=158/1000 mean_soups(last20)=6.50 policy_loss=-0.0028 value_loss=4.9943 entropy=0.401 elapsed=138s
+[counter_circuit_o_1order/shared] episodes=163/1000 mean_soups(last20)=6.55 policy_loss=-0.0012 value_loss=3.1145 entropy=0.392 elapsed=142s
+[counter_circuit_o_1order/shared] episodes=168/1000 mean_soups(last20)=6.55 policy_loss=-0.0011 value_loss=5.6724 entropy=0.385 elapsed=147s
+[counter_circuit_o_1order/shared] episodes=174/1000 mean_soups(last20)=6.35 policy_loss=0.0050 value_loss=10.1178 entropy=0.479 elapsed=152s
+[counter_circuit_o_1order/shared] episodes=179/1000 mean_soups(last20)=5.80 policy_loss=0.0044 value_loss=9.7627 entropy=0.416 elapsed=157s
+[counter_circuit_o_1order/shared] episodes=184/1000 mean_soups(last20)=5.75 policy_loss=0.0193 value_loss=4.1103 entropy=0.410 elapsed=161s
+[counter_circuit_o_1order/shared] episodes=189/1000 mean_soups(last20)=5.55 policy_loss=0.0043 value_loss=6.5848 entropy=0.442 elapsed=166s
+[counter_circuit_o_1order/shared] episodes=194/1000 mean_soups(last20)=5.55 policy_loss=0.0016 value_loss=8.2500 entropy=0.498 elapsed=169s
+[counter_circuit_o_1order/shared] episodes=199/1000 mean_soups(last20)=6.15 policy_loss=0.0011 value_loss=4.2452 entropy=0.404 elapsed=173s
+[counter_circuit_o_1order/shared] episodes=204/1000 mean_soups(last20)=6.20 policy_loss=-0.0028 value_loss=4.5625 entropy=0.407 elapsed=178s
+Checkpoint saved to results/ablations/curriculum/counter_circuit_o_1order_extended2/checkpoint_ep204.pt
+[counter_circuit_o_1order/shared] episodes=209/1000 mean_soups(last20)=6.40 policy_loss=0.0008 value_loss=6.3655 entropy=0.399 elapsed=183s
+[counter_circuit_o_1order/shared] episodes=215/1000 mean_soups(last20)=6.65 policy_loss=0.0028 value_loss=7.7932 entropy=0.444 elapsed=188s
+[counter_circuit_o_1order/shared] episodes=220/1000 mean_soups(last20)=6.65 policy_loss=-0.0032 value_loss=2.0502 entropy=0.430 elapsed=192s
+[counter_circuit_o_1order/shared] episodes=225/1000 mean_soups(last20)=6.65 policy_loss=-0.0037 value_loss=5.3135 entropy=0.419 elapsed=197s
+[counter_circuit_o_1order/shared] episodes=230/1000 mean_soups(last20)=6.65 policy_loss=-0.0002 value_loss=4.7624 entropy=0.441 elapsed=200s
+[counter_circuit_o_1order/shared] episodes=235/1000 mean_soups(last20)=6.95 policy_loss=-0.0037 value_loss=3.5149 entropy=0.408 elapsed=204s
+[counter_circuit_o_1order/shared] episodes=240/1000 mean_soups(last20)=6.95 policy_loss=-0.0004 value_loss=6.5140 entropy=0.411 elapsed=209s
+[counter_circuit_o_1order/shared] episodes=245/1000 mean_soups(last20)=6.95 policy_loss=-0.0019 value_loss=4.9746 entropy=0.403 elapsed=213s
+[counter_circuit_o_1order/shared] episodes=250/1000 mean_soups(last20)=6.90 policy_loss=-0.0007 value_loss=7.3830 entropy=0.412 elapsed=218s
+[counter_circuit_o_1order/shared] episodes=256/1000 mean_soups(last20)=6.80 policy_loss=-0.0024 value_loss=7.6001 entropy=0.426 elapsed=223s
+[counter_circuit_o_1order/shared] episodes=261/1000 mean_soups(last20)=6.75 policy_loss=0.0014 value_loss=5.4456 entropy=0.396 elapsed=227s
+[counter_circuit_o_1order/shared] episodes=266/1000 mean_soups(last20)=6.75 policy_loss=-0.0024 value_loss=5.8653 entropy=0.387 elapsed=230s
+[counter_circuit_o_1order/shared] episodes=271/1000 mean_soups(last20)=6.75 policy_loss=-0.0017 value_loss=6.0098 entropy=0.388 elapsed=234s
+[counter_circuit_o_1order/shared] episodes=276/1000 mean_soups(last20)=6.85 policy_loss=-0.0026 value_loss=6.2055 entropy=0.394 elapsed=239s
+[counter_circuit_o_1order/shared] episodes=281/1000 mean_soups(last20)=6.90 policy_loss=-0.0015 value_loss=7.3275 entropy=0.396 elapsed=244s
+[counter_circuit_o_1order/shared] episodes=286/1000 mean_soups(last20)=6.90 policy_loss=-0.0024 value_loss=4.4052 entropy=0.375 elapsed=248s
+[counter_circuit_o_1order/shared] episodes=291/1000 mean_soups(last20)=6.85 policy_loss=-0.0007 value_loss=5.9847 entropy=0.417 elapsed=253s
+[counter_circuit_o_1order/shared] episodes=296/1000 mean_soups(last20)=6.80 policy_loss=-0.0050 value_loss=5.7000 entropy=0.388 elapsed=257s
+[counter_circuit_o_1order/shared] episodes=302/1000 mean_soups(last20)=6.35 policy_loss=0.0044 value_loss=8.1237 entropy=0.358 elapsed=260s
+[counter_circuit_o_1order/shared] episodes=307/1000 mean_soups(last20)=6.35 policy_loss=-0.0005 value_loss=6.1097 entropy=0.406 elapsed=264s
+[counter_circuit_o_1order/shared] episodes=312/1000 mean_soups(last20)=6.50 policy_loss=0.0058 value_loss=6.6023 entropy=0.435 elapsed=269s
+[counter_circuit_o_1order/shared] episodes=317/1000 mean_soups(last20)=5.85 policy_loss=0.0055 value_loss=13.9517 entropy=0.495 elapsed=273s
+[counter_circuit_o_1order/shared] episodes=322/1000 mean_soups(last20)=6.05 policy_loss=-0.0007 value_loss=12.4295 entropy=0.474 elapsed=278s
+[counter_circuit_o_1order/shared] episodes=327/1000 mean_soups(last20)=6.05 policy_loss=-0.0008 value_loss=4.9402 entropy=0.437 elapsed=282s
+[counter_circuit_o_1order/shared] episodes=332/1000 mean_soups(last20)=5.90 policy_loss=-0.0022 value_loss=6.1639 entropy=0.431 elapsed=287s
+[counter_circuit_o_1order/shared] episodes=337/1000 mean_soups(last20)=6.50 policy_loss=-0.0015 value_loss=5.1617 entropy=0.405 elapsed=290s
+[counter_circuit_o_1order/shared] episodes=343/1000 mean_soups(last20)=6.10 policy_loss=0.0071 value_loss=8.4589 entropy=0.382 elapsed=294s
+[counter_circuit_o_1order/shared] episodes=348/1000 mean_soups(last20)=5.80 policy_loss=0.0044 value_loss=4.6683 entropy=0.411 elapsed=298s
+[counter_circuit_o_1order/shared] episodes=353/1000 mean_soups(last20)=5.95 policy_loss=-0.0003 value_loss=7.9032 entropy=0.412 elapsed=303s
+[counter_circuit_o_1order/shared] episodes=358/1000 mean_soups(last20)=5.90 policy_loss=-0.0017 value_loss=11.1915 entropy=0.411 elapsed=308s
+[counter_circuit_o_1order/shared] episodes=363/1000 mean_soups(last20)=6.30 policy_loss=0.0020 value_loss=7.4391 entropy=0.430 elapsed=312s
+[counter_circuit_o_1order/shared] episodes=368/1000 mean_soups(last20)=6.55 policy_loss=0.0048 value_loss=6.1259 entropy=0.403 elapsed=317s
+[counter_circuit_o_1order/shared] episodes=373/1000 mean_soups(last20)=6.55 policy_loss=-0.0009 value_loss=7.6376 entropy=0.415 elapsed=319s
+[counter_circuit_o_1order/shared] episodes=378/1000 mean_soups(last20)=6.40 policy_loss=0.0016 value_loss=6.6752 entropy=0.427 elapsed=324s
+[counter_circuit_o_1order/shared] episodes=384/1000 mean_soups(last20)=6.65 policy_loss=-0.0015 value_loss=7.3382 entropy=0.411 elapsed=328s
+[counter_circuit_o_1order/shared] episodes=389/1000 mean_soups(last20)=6.30 policy_loss=0.0039 value_loss=9.3172 entropy=0.434 elapsed=333s
+[counter_circuit_o_1order/shared] episodes=394/1000 mean_soups(last20)=6.15 policy_loss=0.0006 value_loss=7.8757 entropy=0.403 elapsed=338s
+[counter_circuit_o_1order/shared] episodes=399/1000 mean_soups(last20)=6.40 policy_loss=0.0023 value_loss=5.7419 entropy=0.422 elapsed=342s
+[counter_circuit_o_1order/shared] episodes=404/1000 mean_soups(last20)=6.35 policy_loss=0.0059 value_loss=10.6727 entropy=0.415 elapsed=347s
+Checkpoint saved to results/ablations/curriculum/counter_circuit_o_1order_extended2/checkpoint_ep404.pt
+[counter_circuit_o_1order/shared] episodes=409/1000 mean_soups(last20)=6.55 policy_loss=0.0046 value_loss=11.0667 entropy=0.455 elapsed=349s
+[counter_circuit_o_1order/shared] episodes=414/1000 mean_soups(last20)=6.50 policy_loss=0.0038 value_loss=13.1623 entropy=0.435 elapsed=354s
+[counter_circuit_o_1order/shared] episodes=419/1000 mean_soups(last20)=6.35 policy_loss=-0.0010 value_loss=9.1401 entropy=0.458 elapsed=358s
+[counter_circuit_o_1order/shared] episodes=424/1000 mean_soups(last20)=6.15 policy_loss=0.0073 value_loss=12.9963 entropy=0.457 elapsed=363s
+[counter_circuit_o_1order/shared] episodes=430/1000 mean_soups(last20)=6.15 policy_loss=0.0026 value_loss=7.1125 entropy=0.446 elapsed=367s
+[counter_circuit_o_1order/shared] episodes=435/1000 mean_soups(last20)=6.05 policy_loss=0.0045 value_loss=6.0319 entropy=0.370 elapsed=372s
+[counter_circuit_o_1order/shared] episodes=440/1000 mean_soups(last20)=6.00 policy_loss=-0.0015 value_loss=8.1515 entropy=0.460 elapsed=376s
+[counter_circuit_o_1order/shared] episodes=445/1000 mean_soups(last20)=6.05 policy_loss=0.0003 value_loss=6.4984 entropy=0.412 elapsed=379s
+[counter_circuit_o_1order/shared] episodes=450/1000 mean_soups(last20)=6.25 policy_loss=-0.0027 value_loss=6.6306 entropy=0.426 elapsed=383s
+[counter_circuit_o_1order/shared] episodes=455/1000 mean_soups(last20)=6.50 policy_loss=0.0073 value_loss=11.4227 entropy=0.458 elapsed=388s
+[counter_circuit_o_1order/shared] episodes=460/1000 mean_soups(last20)=6.45 policy_loss=0.0111 value_loss=5.6978 entropy=0.467 elapsed=393s
+[counter_circuit_o_1order/shared] episodes=465/1000 mean_soups(last20)=6.55 policy_loss=-0.0012 value_loss=6.6610 entropy=0.418 elapsed=397s
+[counter_circuit_o_1order/shared] episodes=471/1000 mean_soups(last20)=6.55 policy_loss=0.0015 value_loss=7.3807 entropy=0.415 elapsed=402s
+[counter_circuit_o_1order/shared] episodes=476/1000 mean_soups(last20)=6.50 policy_loss=0.0005 value_loss=10.0836 entropy=0.433 elapsed=406s
+[counter_circuit_o_1order/shared] episodes=481/1000 mean_soups(last20)=6.75 policy_loss=0.0009 value_loss=6.4071 entropy=0.442 elapsed=409s
+[counter_circuit_o_1order/shared] episodes=486/1000 mean_soups(last20)=6.75 policy_loss=-0.0005 value_loss=5.9381 entropy=0.438 elapsed=413s
+[counter_circuit_o_1order/shared] episodes=491/1000 mean_soups(last20)=6.70 policy_loss=-0.0002 value_loss=6.0729 entropy=0.424 elapsed=418s
+[counter_circuit_o_1order/shared] episodes=496/1000 mean_soups(last20)=6.80 policy_loss=-0.0022 value_loss=4.8823 entropy=0.422 elapsed=422s
+[counter_circuit_o_1order/shared] episodes=501/1000 mean_soups(last20)=6.80 policy_loss=-0.0006 value_loss=5.7860 entropy=0.440 elapsed=427s
+[counter_circuit_o_1order/shared] episodes=506/1000 mean_soups(last20)=6.80 policy_loss=-0.0015 value_loss=7.4709 entropy=0.443 elapsed=431s
+[counter_circuit_o_1order/shared] episodes=512/1000 mean_soups(last20)=6.60 policy_loss=0.0055 value_loss=7.4469 entropy=0.478 elapsed=436s
+[counter_circuit_o_1order/shared] episodes=517/1000 mean_soups(last20)=6.55 policy_loss=0.0060 value_loss=8.2762 entropy=0.450 elapsed=438s
+[counter_circuit_o_1order/shared] episodes=522/1000 mean_soups(last20)=6.40 policy_loss=-0.0000 value_loss=5.2551 entropy=0.442 elapsed=443s
+[counter_circuit_o_1order/shared] episodes=527/1000 mean_soups(last20)=6.45 policy_loss=0.0006 value_loss=6.9021 entropy=0.441 elapsed=448s
+[counter_circuit_o_1order/shared] episodes=532/1000 mean_soups(last20)=6.75 policy_loss=0.0000 value_loss=6.3826 entropy=0.456 elapsed=453s
+[counter_circuit_o_1order/shared] episodes=537/1000 mean_soups(last20)=6.25 policy_loss=0.0138 value_loss=8.0176 entropy=0.557 elapsed=458s
+[counter_circuit_o_1order/shared] episodes=542/1000 mean_soups(last20)=6.45 policy_loss=-0.0024 value_loss=5.2412 entropy=0.445 elapsed=462s
+[counter_circuit_o_1order/shared] episodes=547/1000 mean_soups(last20)=6.30 policy_loss=0.0004 value_loss=6.4121 entropy=0.452 elapsed=467s
+[counter_circuit_o_1order/shared] episodes=552/1000 mean_soups(last20)=6.30 policy_loss=-0.0006 value_loss=5.6596 entropy=0.424 elapsed=469s
+[counter_circuit_o_1order/shared] episodes=558/1000 mean_soups(last20)=6.65 policy_loss=0.0005 value_loss=8.4792 entropy=0.466 elapsed=474s
+[counter_circuit_o_1order/shared] episodes=563/1000 mean_soups(last20)=6.55 policy_loss=-0.0038 value_loss=6.1506 entropy=0.431 elapsed=478s
+[counter_circuit_o_1order/shared] episodes=568/1000 mean_soups(last20)=6.65 policy_loss=-0.0027 value_loss=7.1074 entropy=0.432 elapsed=483s
+[counter_circuit_o_1order/shared] episodes=573/1000 mean_soups(last20)=6.50 policy_loss=-0.0022 value_loss=6.8242 entropy=0.455 elapsed=487s
+[counter_circuit_o_1order/shared] episodes=578/1000 mean_soups(last20)=6.70 policy_loss=-0.0059 value_loss=5.7406 entropy=0.427 elapsed=492s
+[counter_circuit_o_1order/shared] episodes=583/1000 mean_soups(last20)=6.75 policy_loss=-0.0028 value_loss=7.1903 entropy=0.429 elapsed=496s
+[counter_circuit_o_1order/shared] episodes=588/1000 mean_soups(last20)=6.80 policy_loss=-0.0004 value_loss=6.4054 entropy=0.435 elapsed=499s
+[counter_circuit_o_1order/shared] episodes=593/1000 mean_soups(last20)=6.60 policy_loss=0.0191 value_loss=8.5536 entropy=0.480 elapsed=503s
+[counter_circuit_o_1order/shared] episodes=599/1000 mean_soups(last20)=6.65 policy_loss=-0.0016 value_loss=7.4660 entropy=0.422 elapsed=508s
+[counter_circuit_o_1order/shared] episodes=604/1000 mean_soups(last20)=6.40 policy_loss=0.0216 value_loss=7.0360 entropy=0.513 elapsed=513s
+Checkpoint saved to results/ablations/curriculum/counter_circuit_o_1order_extended2/checkpoint_ep604.pt
+[counter_circuit_o_1order/shared] episodes=609/1000 mean_soups(last20)=5.90 policy_loss=0.0052 value_loss=12.4401 entropy=0.428 elapsed=517s
+[counter_circuit_o_1order/shared] episodes=614/1000 mean_soups(last20)=6.25 policy_loss=0.0007 value_loss=6.5134 entropy=0.443 elapsed=522s
+[counter_circuit_o_1order/shared] episodes=619/1000 mean_soups(last20)=6.25 policy_loss=-0.0000 value_loss=9.5488 entropy=0.450 elapsed=527s
+[counter_circuit_o_1order/shared] episodes=624/1000 mean_soups(last20)=6.50 policy_loss=0.0103 value_loss=5.0305 entropy=0.443 elapsed=529s
+[counter_circuit_o_1order/shared] episodes=629/1000 mean_soups(last20)=6.60 policy_loss=0.0046 value_loss=5.9323 entropy=0.509 elapsed=533s
+[counter_circuit_o_1order/shared] episodes=634/1000 mean_soups(last20)=6.50 policy_loss=0.0003 value_loss=9.0849 entropy=0.434 elapsed=538s
+[counter_circuit_o_1order/shared] episodes=640/1000 mean_soups(last20)=6.35 policy_loss=0.0002 value_loss=10.6775 entropy=0.441 elapsed=542s
+[counter_circuit_o_1order/shared] episodes=645/1000 mean_soups(last20)=6.35 policy_loss=-0.0001 value_loss=3.7962 entropy=0.434 elapsed=547s
+[counter_circuit_o_1order/shared] episodes=650/1000 mean_soups(last20)=6.65 policy_loss=-0.0026 value_loss=10.9676 entropy=0.439 elapsed=551s
+[counter_circuit_o_1order/shared] episodes=655/1000 mean_soups(last20)=6.70 policy_loss=-0.0012 value_loss=7.8317 entropy=0.438 elapsed=556s
+[counter_circuit_o_1order/shared] episodes=660/1000 mean_soups(last20)=6.80 policy_loss=-0.0000 value_loss=7.5450 entropy=0.438 elapsed=560s
+[counter_circuit_o_1order/shared] episodes=665/1000 mean_soups(last20)=6.75 policy_loss=0.0004 value_loss=4.7682 entropy=0.416 elapsed=563s
+[counter_circuit_o_1order/shared] episodes=670/1000 mean_soups(last20)=6.80 policy_loss=-0.0029 value_loss=7.3080 entropy=0.449 elapsed=567s
+[counter_circuit_o_1order/shared] episodes=675/1000 mean_soups(last20)=6.85 policy_loss=-0.0028 value_loss=5.8826 entropy=0.430 elapsed=572s
+[counter_circuit_o_1order/shared] episodes=680/1000 mean_soups(last20)=6.90 policy_loss=-0.0016 value_loss=5.7417 entropy=0.435 elapsed=576s
+[counter_circuit_o_1order/shared] episodes=686/1000 mean_soups(last20)=6.90 policy_loss=0.0013 value_loss=7.9102 entropy=0.447 elapsed=581s
+[counter_circuit_o_1order/shared] episodes=691/1000 mean_soups(last20)=6.95 policy_loss=-0.0023 value_loss=6.5746 entropy=0.451 elapsed=585s
+[counter_circuit_o_1order/shared] episodes=696/1000 mean_soups(last20)=6.95 policy_loss=-0.0004 value_loss=5.4764 entropy=0.453 elapsed=590s
+[counter_circuit_o_1order/shared] episodes=701/1000 mean_soups(last20)=6.95 policy_loss=0.0002 value_loss=6.5045 entropy=0.463 elapsed=592s
+[counter_circuit_o_1order/shared] episodes=706/1000 mean_soups(last20)=7.00 policy_loss=-0.0023 value_loss=4.9808 entropy=0.452 elapsed=597s
+[counter_circuit_o_1order/shared] episodes=711/1000 mean_soups(last20)=6.95 policy_loss=-0.0026 value_loss=7.6019 entropy=0.481 elapsed=601s
+[counter_circuit_o_1order/shared] episodes=716/1000 mean_soups(last20)=6.95 policy_loss=-0.0032 value_loss=7.1315 entropy=0.545 elapsed=606s
+[counter_circuit_o_1order/shared] episodes=721/1000 mean_soups(last20)=6.30 policy_loss=0.0074 value_loss=6.9874 entropy=0.568 elapsed=610s
+[counter_circuit_o_1order/shared] episodes=727/1000 mean_soups(last20)=6.30 policy_loss=-0.0033 value_loss=6.0066 entropy=0.471 elapsed=615s
+[counter_circuit_o_1order/shared] episodes=732/1000 mean_soups(last20)=6.00 policy_loss=0.0076 value_loss=8.2601 entropy=0.474 elapsed=619s
+[counter_circuit_o_1order/shared] episodes=737/1000 mean_soups(last20)=6.30 policy_loss=-0.0016 value_loss=6.9808 entropy=0.462 elapsed=622s
+[counter_circuit_o_1order/shared] episodes=742/1000 mean_soups(last20)=6.50 policy_loss=0.0058 value_loss=8.5789 entropy=0.490 elapsed=626s
+[counter_circuit_o_1order/shared] episodes=747/1000 mean_soups(last20)=6.50 policy_loss=-0.0022 value_loss=7.1802 entropy=0.473 elapsed=631s
+[counter_circuit_o_1order/shared] episodes=752/1000 mean_soups(last20)=6.85 policy_loss=-0.0011 value_loss=7.6792 entropy=0.473 elapsed=635s
+[counter_circuit_o_1order/shared] episodes=757/1000 mean_soups(last20)=6.70 policy_loss=-0.0034 value_loss=7.3884 entropy=0.488 elapsed=640s
+[counter_circuit_o_1order/shared] episodes=762/1000 mean_soups(last20)=6.85 policy_loss=0.0028 value_loss=7.0946 entropy=0.477 elapsed=644s
+[counter_circuit_o_1order/shared] episodes=768/1000 mean_soups(last20)=6.55 policy_loss=0.0068 value_loss=9.3001 entropy=0.488 elapsed=649s
+[counter_circuit_o_1order/shared] episodes=773/1000 mean_soups(last20)=6.45 policy_loss=0.0016 value_loss=8.6734 entropy=0.458 elapsed=651s
+[counter_circuit_o_1order/shared] episodes=778/1000 mean_soups(last20)=6.60 policy_loss=0.0010 value_loss=6.5774 entropy=0.468 elapsed=656s
+[counter_circuit_o_1order/shared] episodes=783/1000 mean_soups(last20)=6.60 policy_loss=-0.0026 value_loss=6.1481 entropy=0.467 elapsed=660s
+[counter_circuit_o_1order/shared] episodes=788/1000 mean_soups(last20)=6.50 policy_loss=0.0022 value_loss=9.7760 entropy=0.518 elapsed=665s
+[counter_circuit_o_1order/shared] episodes=793/1000 mean_soups(last20)=6.30 policy_loss=-0.0020 value_loss=6.1149 entropy=0.547 elapsed=669s
+[counter_circuit_o_1order/shared] episodes=798/1000 mean_soups(last20)=6.30 policy_loss=-0.0001 value_loss=6.0126 entropy=0.481 elapsed=674s
+[counter_circuit_o_1order/shared] episodes=803/1000 mean_soups(last20)=6.30 policy_loss=-0.0031 value_loss=6.2085 entropy=0.478 elapsed=678s
+[counter_circuit_o_1order/shared] episodes=808/1000 mean_soups(last20)=6.70 policy_loss=-0.0019 value_loss=5.6160 entropy=0.479 elapsed=681s
+Checkpoint saved to results/ablations/curriculum/counter_circuit_o_1order_extended2/checkpoint_ep808.pt
+[counter_circuit_o_1order/shared] episodes=814/1000 mean_soups(last20)=6.85 policy_loss=0.0047 value_loss=7.7407 entropy=0.497 elapsed=685s
+[counter_circuit_o_1order/shared] episodes=819/1000 mean_soups(last20)=6.85 policy_loss=-0.0000 value_loss=6.4309 entropy=0.464 elapsed=689s
+[counter_circuit_o_1order/shared] episodes=824/1000 mean_soups(last20)=6.75 policy_loss=0.0031 value_loss=6.5634 entropy=0.488 elapsed=694s
+[counter_circuit_o_1order/shared] episodes=829/1000 mean_soups(last20)=6.60 policy_loss=-0.0021 value_loss=5.2277 entropy=0.470 elapsed=698s
+[counter_circuit_o_1order/shared] episodes=834/1000 mean_soups(last20)=6.10 policy_loss=0.0037 value_loss=10.4927 entropy=0.530 elapsed=703s
+[counter_circuit_o_1order/shared] episodes=839/1000 mean_soups(last20)=5.85 policy_loss=-0.0016 value_loss=8.1545 entropy=0.473 elapsed=707s
+[counter_circuit_o_1order/shared] episodes=844/1000 mean_soups(last20)=5.70 policy_loss=-0.0007 value_loss=7.8238 entropy=0.475 elapsed=711s
+[counter_circuit_o_1order/shared] episodes=849/1000 mean_soups(last20)=5.85 policy_loss=-0.0027 value_loss=3.7625 entropy=0.447 elapsed=714s
+[counter_circuit_o_1order/shared] episodes=855/1000 mean_soups(last20)=6.65 policy_loss=-0.0009 value_loss=9.2216 entropy=0.465 elapsed=718s
+[counter_circuit_o_1order/shared] episodes=860/1000 mean_soups(last20)=6.70 policy_loss=-0.0031 value_loss=5.0546 entropy=0.465 elapsed=722s
+[counter_circuit_o_1order/shared] episodes=865/1000 mean_soups(last20)=6.70 policy_loss=0.0012 value_loss=9.2800 entropy=0.486 elapsed=727s
+[counter_circuit_o_1order/shared] episodes=870/1000 mean_soups(last20)=6.70 policy_loss=-0.0049 value_loss=7.2699 entropy=0.459 elapsed=731s
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/mnt/d/Repos/7642Summer2026_private/project_3/.venv/lib/python3.8/site-packages/pygame/pkgdata.py:25: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+  from pkg_resources import resource_stream, resource_exists
+/mnt/d/Repos/7642Summer2026_private/project_3/.venv/lib/python3.8/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('mpl_toolkits')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+/mnt/d/Repos/7642Summer2026_private/project_3/.venv/lib/python3.8/site-packages/gym/core.py:317: DeprecationWarning: [33mWARN: Initializing wrapper in old step API which returns one bool instead of two. It is recommended to set `new_step_api=True` to use new step API. This will be the default behaviour in future.[0m
+  deprecation(
+/mnt/d/Repos/7642Summer2026_private/project_3/.venv/lib/python3.8/site-packages/gym/wrappers/step_api_compatibility.py:39: DeprecationWarning: [33mWARN: Initializing environment in old step API which returns one bool instead of two. It is recommended to set `new_step_api=True` to use new step API. This will be the default behaviour in future.[0m
+  deprecation(
+/mnt/d/Repos/7642Summer2026_private/project_3/.venv/lib/python3.8/site-packages/gym/utils/passive_env_checker.py:174: UserWarning: [33mWARN: Future gym versions will require that `Env.reset` can be passed a `seed` instead of using `Env.seed` for resetting the environment random number generator.[0m
+  logger.warn(
+/mnt/d/Repos/7642Summer2026_private/project_3/.venv/lib/python3.8/site-packages/gym/utils/passive_env_checker.py:190: UserWarning: [33mWARN: Future gym versions will require that `Env.reset` can be passed `return_info` to return information from the environment resetting.[0m
+  logger.warn(
+/mnt/d/Repos/7642Summer2026_private/project_3/.venv/lib/python3.8/site-packages/gym/utils/passive_env_checker.py:195: UserWarning: [33mWARN: Future gym versions will require that `Env.reset` can be passed `options` to allow the environment initialisation to be passed additional information.[0m
+  logger.warn(
+/mnt/d/Repos/7642Summer2026_private/project_3/.venv/lib/python3.8/site-packages/gym/utils/passive_env_checker.py:137: UserWarning: [33mWARN: The obs returned by the `reset()` method was expecting a numpy array, actual type: <class 'dict'>[0m
+  logger.warn(
+/mnt/d/Repos/7642Summer2026_private/project_3/.venv/lib/python3.8/site-packages/gym/spaces/box.py:226: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  logger.warn("Casting input x to numpy array.")
+/mnt/d/Repos/7642Summer2026_private/project_3/.venv/lib/python3.8/site-packages/gym/utils/passive_env_checker.py:167: UserWarning: [33mWARN: The obs returned by the `reset()` method is not within the observation space with exception: float() argument must be a string or a number, not 'dict'[0m
+  logger.warn(f"{pre} is not within the observation space with exception: {e}")
+/mnt/d/Repos/7642Summer2026_private/project_3/.venv/lib/python3.8/site-packages/gym/utils/passive_env_checker.py:227: DeprecationWarning: [33mWARN: Core environment is written in old step API which returns one bool instead of two. It is recommended to rewrite the environment with new step API. [0m
+  logger.deprecation(
+/mnt/d/Repos/7642Summer2026_private/project_3/.venv/lib/python3.8/site-packages/gym/utils/passive_env_checker.py:233: DeprecationWarning: `np.bool8` is a deprecated alias for `np.bool_`.  (Deprecated NumPy 1.24)
+  if not isinstance(done, (bool, np.bool8)):
+/mnt/d/Repos/7642Summer2026_private/project_3/.venv/lib/python3.8/site-packages/gym/utils/passive_env_checker.py:137: UserWarning: [33mWARN: The obs returned by the `step()` method was expecting a numpy array, actual type: <class 'dict'>[0m
+  logger.warn(
+/mnt/d/Repos/7642Summer2026_private/project_3/.venv/lib/python3.8/site-packages/gym/utils/passive_env_checker.py:167: UserWarning: [33mWARN: The obs returned by the `step()` method is not within the observation space with exception: float() argument must be a string or a number, not 'dict'[0m
+  logger.warn(f"{pre} is not within the observation space with exception: {e}")
+[counter_circuit_o_1order/shared] episodes=875/1000 mean_soups(last20)=6.40 policy_loss=0.0021 value_loss=7.2840 entropy=0.432 elapsed=736s
+[counter_circuit_o_1order/shared] episodes=880/1000 mean_soups(last20)=6.40 policy_loss=-0.0013 value_loss=6.5438 entropy=0.447 elapsed=740s
+[counter_circuit_o_1order/shared] episodes=885/1000 mean_soups(last20)=6.60 policy_loss=0.0024 value_loss=6.0024 entropy=0.425 elapsed=743s
+[counter_circuit_o_1order/shared] episodes=890/1000 mean_soups(last20)=6.60 policy_loss=0.0011 value_loss=5.8979 entropy=0.451 elapsed=747s
+[counter_circuit_o_1order/shared] episodes=896/1000 mean_soups(last20)=6.70 policy_loss=0.0069 value_loss=8.7838 entropy=0.516 elapsed=752s
+[counter_circuit_o_1order/shared] episodes=901/1000 mean_soups(last20)=6.70 policy_loss=0.0006 value_loss=7.4322 entropy=0.441 elapsed=756s
+[counter_circuit_o_1order/shared] episodes=906/1000 mean_soups(last20)=6.70 policy_loss=-0.0006 value_loss=6.1630 entropy=0.423 elapsed=761s
+[counter_circuit_o_1order/shared] episodes=911/1000 mean_soups(last20)=6.55 policy_loss=-0.0008 value_loss=6.9906 entropy=0.393 elapsed=766s
+[counter_circuit_o_1order/shared] episodes=916/1000 mean_soups(last20)=6.55 policy_loss=0.0024 value_loss=9.6769 entropy=0.461 elapsed=770s
+[counter_circuit_o_1order/shared] episodes=921/1000 mean_soups(last20)=6.25 policy_loss=0.0025 value_loss=11.9210 entropy=0.469 elapsed=773s
+[counter_circuit_o_1order/shared] episodes=926/1000 mean_soups(last20)=6.25 policy_loss=-0.0032 value_loss=7.2916 entropy=0.408 elapsed=778s
+[counter_circuit_o_1order/shared] episodes=931/1000 mean_soups(last20)=6.40 policy_loss=0.0008 value_loss=5.1519 entropy=0.411 elapsed=782s
+[counter_circuit_o_1order/shared] episodes=936/1000 mean_soups(last20)=6.70 policy_loss=-0.0007 value_loss=7.1739 entropy=0.399 elapsed=787s
+[counter_circuit_o_1order/shared] episodes=942/1000 mean_soups(last20)=7.00 policy_loss=-0.0007 value_loss=7.1730 entropy=0.408 elapsed=792s
+[counter_circuit_o_1order/shared] episodes=947/1000 mean_soups(last20)=6.95 policy_loss=-0.0016 value_loss=6.4835 entropy=0.405 elapsed=797s
+[counter_circuit_o_1order/shared] episodes=952/1000 mean_soups(last20)=6.90 policy_loss=-0.0018 value_loss=5.7222 entropy=0.416 elapsed=801s
+[counter_circuit_o_1order/shared] episodes=957/1000 mean_soups(last20)=6.60 policy_loss=-0.0036 value_loss=5.3006 entropy=0.456 elapsed=804s
+[counter_circuit_o_1order/shared] episodes=962/1000 mean_soups(last20)=6.60 policy_loss=-0.0017 value_loss=5.4752 entropy=0.450 elapsed=808s
+[counter_circuit_o_1order/shared] episodes=967/1000 mean_soups(last20)=6.50 policy_loss=-0.0035 value_loss=6.5507 entropy=0.478 elapsed=813s
+[counter_circuit_o_1order/shared] episodes=972/1000 mean_soups(last20)=6.55 policy_loss=-0.0025 value_loss=5.3614 entropy=0.446 elapsed=818s
+[counter_circuit_o_1order/shared] episodes=977/1000 mean_soups(last20)=6.80 policy_loss=0.0022 value_loss=5.8870 entropy=0.437 elapsed=823s
+[counter_circuit_o_1order/shared] episodes=983/1000 mean_soups(last20)=6.55 policy_loss=-0.0066 value_loss=8.4880 entropy=0.437 elapsed=828s
+[counter_circuit_o_1order/shared] episodes=988/1000 mean_soups(last20)=6.40 policy_loss=0.0002 value_loss=10.4318 entropy=0.412 elapsed=832s
+[counter_circuit_o_1order/shared] episodes=993/1000 mean_soups(last20)=6.40 policy_loss=-0.0019 value_loss=5.8384 entropy=0.412 elapsed=835s
+[counter_circuit_o_1order/shared] episodes=998/1000 mean_soups(last20)=6.30 policy_loss=0.0013 value_loss=7.3151 entropy=0.420 elapsed=840s
+[counter_circuit_o_1order/shared] episodes=1003/1000 mean_soups(last20)=6.05 policy_loss=0.0094 value_loss=10.5328 entropy=0.477 elapsed=845s
+Final checkpoint saved to results/ablations/curriculum/counter_circuit_o_1order_extended2/checkpoint_final.pt
+Training log saved to results/ablations/curriculum/counter_circuit_o_1order_extended2/training_log.csv
+Config saved to results/ablations/curriculum/counter_circuit_o_1order_extended2/config.json
+Training done
