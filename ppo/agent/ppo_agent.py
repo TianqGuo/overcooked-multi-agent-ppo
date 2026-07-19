@@ -66,6 +66,20 @@ class PPOAgent:
         action, logprob, value = net.act(obs_t, deterministic=deterministic)
         return action.item(), logprob.item(), value.item()
 
+    @torch.no_grad()
+    def action_probs(self, obs, seat):
+        """Full softmax action-probability vector (not a sampled action) for
+        `obs` at the given seat. Used by the trained-policy demo/rendering
+        pipeline (visualize/render_demo), which needs a probability
+        distribution rather than one sampled action -- never called during
+        training.
+        """
+        net = self.networks[seat]
+        obs_t = torch.as_tensor(obs, dtype=torch.float32, device=self.device).unsqueeze(0)
+        logits, _ = net.forward(obs_t)
+        probs = torch.softmax(logits, dim=-1)
+        return probs.squeeze(0).cpu().numpy()
+
     def update(self, buffer, next_values):
         """
         buffer: RolloutBuffer with 2 streams (seat 0, seat 1).
