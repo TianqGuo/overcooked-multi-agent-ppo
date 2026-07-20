@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Model checkpoints and binary assets (regenerable)
+*.pt
+*.pth
+*.bin
+*.ckpt
+
+# Result data files (regenerable)
+*.npy
+*.csv
+
+# OS
+.DS_Store
+Thumbs.db
