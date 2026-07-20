@@ -5,6 +5,35 @@ Self-play PPO with a shared policy, trained on 3 Overcooked layouts
 ablations (independent policy, sparse-only reward, curriculum warm-start).
 See `SPEC.md` for the full problem specification.
 
+## Background: Overcooked, the Game
+
+*Overcooked* and *Overcooked 2* are cooperative cooking-simulation video
+games developed by Ghost Town Games and published by Team17 (2016 and 2018
+respectively). Up to four players run a restaurant together -- chopping
+ingredients, cooking, plating, and delivering orders -- while the kitchen
+itself works against you: shifting layouts, conveyor belts, kitchens split
+across two moving trucks, even kitchens that catch fire mid-service. It's
+fast, funny, and a genuine test of how well two people can divide labor and
+communicate (or coordinate wordlessly) under pressure.
+
+My wife and I have spent a lot of happy evenings playing through both games
+together -- it's one of our favorite co-op games, precisely because it
+rewards good teamwork as much as individual skill.
+
+**The link to this project**: the environment used here, `Overcooked-AI`
+(Carroll et al., "On the Utility of Learning about Humans for Human-AI
+Coordination", NeurIPS 2019), is a research reimplementation of the real
+game's core two-player cooking loop -- onions into a pot, wait for it to
+cook, plate the soup, deliver it -- purpose-built as a reinforcement
+learning / human-AI coordination testbed. It strips away the real game's
+timed levels, hazards, and up-to-4-player chaos down to a clean, fixed-
+horizon, 2-agent MDP, so that the same underlying coordination challenge --
+who does what, when, and how a kitchen gets divided without anyone saying a
+word -- becomes something an RL agent can actually be trained and evaluated
+on.
+
+![The Overcooked-AI research environment -- a simplified 2-agent reimplementation of the real game's kitchen-coordination challenge, not a screenshot of the original game](results/visualize/cramped_room/frames/100.png)
+
 ## Demo
 
 Trained agents playing a full 400-step episode (self-play PPO, shared
