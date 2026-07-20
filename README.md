@@ -5,6 +5,16 @@ Self-play PPO with a shared policy, trained on 3 Overcooked layouts
 ablations (independent policy, sparse-only reward, curriculum warm-start).
 See `SPEC.md` for the full problem specification.
 
+## Demo
+
+Trained agents playing a full 400-step episode (self-play PPO, shared
+policy). `counter_circuit_o_1order` uses the curriculum-trained checkpoint
+(see Results below) -- the cold-start policy never delivers a single soup.
+
+| `cramped_room` | `coordination_ring` | `counter_circuit_o_1order` |
+|---|---|---|
+| ![cramped_room demo](results/visualize/cramped_room/demo.gif) | ![coordination_ring demo](results/visualize/coordination_ring/demo.gif) | ![counter_circuit_o_1order demo](results/visualize/counter_circuit_o_1order/demo.gif) |
+
 ## Module layout
 
 ```
