@@ -7,14 +7,19 @@ See `SPEC.md` for the full problem specification.
 
 ## Background: Overcooked, the Game
 
+![Overcooked! 2 cover art](game_pics/Overcooked_cover_art.jpg)
+
 *Overcooked* and *Overcooked 2* are cooperative cooking-simulation video
 games developed by Ghost Town Games and published by Team17 (2016 and 2018
 respectively). Up to four players run a restaurant together -- chopping
 ingredients, cooking, plating, and delivering orders -- while the kitchen
 itself works against you: shifting layouts, conveyor belts, kitchens split
-across two moving trucks, even kitchens that catch fire mid-service. It's
-fast, funny, and a genuine test of how well two people can divide labor and
-communicate (or coordinate wordlessly) under pressure.
+across two moving trucks, even kitchens that catch fire mid-service.
+
+![A kitchen fire mid-service in Overcooked! 2](game_pics/images.jpg)
+
+It's fast, funny, and a genuine test of how well two people can divide
+labor and communicate (or coordinate wordlessly) under pressure.
 
 My wife and I have spent a lot of happy evenings playing through both games
 together -- it's one of our favorite co-op games, precisely because it
@@ -30,9 +35,8 @@ timed levels, hazards, and up-to-4-player chaos down to a clean, fixed-
 horizon, 2-agent MDP, so that the same underlying coordination challenge --
 who does what, when, and how a kitchen gets divided without anyone saying a
 word -- becomes something an RL agent can actually be trained and evaluated
-on.
-
-![The Overcooked-AI research environment -- a simplified 2-agent reimplementation of the real game's kitchen-coordination challenge, not a screenshot of the original game](results/visualize/cramped_room/frames/100.png)
+on. See the Demo section below for what the research environment itself
+actually looks like.
 
 ## Demo
 
