@@ -1,0 +1,285 @@
+% RLC main.tex Version 2024.4
+\documentclass[10pt]{article}
+\usepackage[preprint]{rlc}
+
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage[space]{grffile}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{multirow}
+
+\graphicspath{{../results/}}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \newpage\null\vskip 2em%
+  \begin{center}%
+    {\LARGE \@title \par}\vskip 1.5em%
+    {\large \lineskip .5em \begin{tabular}[t]{c}\@author\end{tabular}\par}%
+  \end{center}%
+  \par\vskip 1.5em}
+\makeatother
+
+\title{CS7642 Summer 2026 Project 3\\[4pt]
+  {\normalsize \texttt{git: 04939c964e58d1ee0f323d5eb01e6fb15c87005f}}
+}
+
+\author{
+  Tianquan Guo \\
+  \texttt{tguo67@gatech.edu} \\
+  Georgia Institute of Technology
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This project implements self-play Proximal Policy Optimization (PPO) with a single shared policy for the two-player, fully-cooperative Overcooked-v0 environment, trained under one fixed algorithm and hyperparameter set across all three required layouts. The primary approach solves \texttt{cramped\_room} and \texttt{coordination\_ring} smoothly from a cold start, but \texttt{counter\_circuit\_o\_1order} fails completely -- a premature policy-entropy collapse before the agents ever discover a coordinated soup delivery. A curriculum-learning ablation (warm-starting from the \texttt{cramped\_room} checkpoint) breaks through this failure and, after extended training, plateaus at $\sim$7.7-7.8 soups/episode. Two further ablations -- independent (non-shared) policies and sparse-only reward -- both underperform the primary approach substantially, with sparse reward causing complete failure on \emph{all three} layouts, including the two the shaped primary run solves easily.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Overcooked-v0~\citep{carroll2019} is a two-player, fully-cooperative gridworld: two agents must coordinate to prepare and deliver onion soups (fetch onions, place them in a pot, wait for cooking, plate the soup, deliver it) within a fixed 400-step episode, on one of several kitchen layouts with different physical coordination requirements. This project implements self-play PPO~\citep{schulman2017} with a single policy shared by both agents, trained under one fixed algorithm/hyperparameter set across all three required layouts (\texttt{cramped\_room}, \texttt{coordination\_ring}, \texttt{counter\_circuit\_o\_1order}), plus three ablations isolating specific design choices: curriculum warm-starting, policy sharing, and reward shaping.
+
+\textbf{Why self-play PPO with a shared policy.} The task is symmetric and fully cooperative -- both agents want the same outcome and either agent could occupy either seat -- so a single shared policy is a natural fit: it doubles the effective training data per environment step (every transition, from either seat, updates the same network) and removes any need for agent-identity-conditioned coordination machinery. Compared to independent per-agent policies (e.g. independent PQ-learning/independent PPO), a shared policy avoids each agent treating the other as part of a non-stationary environment during early training. Compared to full centralized-training-decentralized-execution (CTDE) methods purpose-built for cooperative MARL -- COMA~\citep{foerster2017}, MADDPG~\citep{lowe2017}, QMIX~\citep{rashid2018} -- self-play PPO is substantially simpler to implement correctly while still being asymptotically capable of learning coordinated behavior purely through shared experience, which matters given the assignment's single-fixed-algorithm-across-layouts constraint and the honor-code prohibition on using an existing MARL library.
+
+Git hash for the code accompanying this report: \texttt{04939c964e58d1ee0f323d5eb01e6fb15c87005f}. Video walkthrough: \textit{(link to be added)}.
+
+\section{Environment}
+\label{sec:env}
+
+Each agent receives a 96-dimensional featurized observation (position, orientation, held object, and per-object/counter features relative to each agent) and selects from a discrete 6-action space (four movement directions, stay, interact). Episodes always run the full fixed 400-step horizon -- there is no early termination, only truncation. The team reward is sparse: $+20$ for every soup delivered, shared identically by both agents; an optional shaping signal (not part of the sparse reward) gives smaller partial-credit bonuses for placing an onion in a pot ($+3$), picking up a clean dish ($+3$), and picking up a cooked soup ($+5$). Critically, which physical seat is exposed as observation index 0 vs.\ 1 is randomized every episode (\texttt{env.agent\_idx}, drawn from NumPy's global RNG), and while the environment's own \texttt{both\_agent\_obs} is already reordered to match, its auxiliary \texttt{shaped\_r\_by\_agent} info is \emph{not} -- an easy-to-miss source of silently mis-attributed reward if not explicitly realigned.
+
+The three required layouts differ physically in a way that turns out to matter enormously for learnability (Section~\ref{sec:experiments}): \texttt{cramped\_room} is a small single room where either agent can reach every station largely unassisted; \texttt{coordination\_ring} is a ring-shaped shared path requiring agents to avoid blocking each other but no structural hand-off; \texttt{counter\_circuit\_o\_1order} has a counter physically dividing the kitchen, so items \emph{must} be handed off across it -- one agent places an item on the counter, the other retrieves it from the opposite side.
+
+\begin{figure}[ht]
+  \centering
+  \begin{subfigure}{0.32\linewidth}
+    \includegraphics[width=\linewidth]{visualize/cramped_room/frames/100.png}
+    \caption{\texttt{cramped\_room}}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.32\linewidth}
+    \includegraphics[width=\linewidth]{visualize/coordination_ring/frames/100.png}
+    \caption{\texttt{coordination\_ring}}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.32\linewidth}
+    \includegraphics[width=\linewidth]{visualize/counter_circuit_o_1order/frames/100.png}
+    \caption{\texttt{counter\_circuit\_o\_1order}}
+  \end{subfigure}
+  \caption{The three required layouts, rendered from a trained agent's rollout. Note the counter physically dividing (c), absent from (a)/(b).}
+  \label{fig:layouts}
+\end{figure}
+
+\section{Algorithm: Self-Play PPO}
+\label{sec:algorithm}
+
+Both agents share one actor-critic network: a 2-layer Tanh MLP trunk (96 $\to$ 128 $\to$ 128, orthogonal initialization) feeding a 6-way policy-logit head and a scalar value head. Sharing a trunk between actor and critic is the standard PPO design; sharing the \emph{entire} network between both players (rather than each having its own) is the self-play mechanism proper. Advantages are computed with Generalized Advantage Estimation~\citep{schulman2015}:
+\begin{equation}
+  \delta_t = r_t + \gamma V(s_{t+1}) - V(s_t), \qquad A_t = \delta_t + \gamma\lambda A_{t+1}.
+\end{equation}
+Since Overcooked episodes end only via horizon truncation, never a true terminal state, the GAE recursion always bootstraps through episode boundaries rather than masking on \texttt{done} -- masking would incorrectly value a mid-game state at zero, the well-known "time limits in RL" bias. The clipped-surrogate PPO objective:
+\begin{equation}
+  L^{\text{clip}} = \mathbb{E}_t\left[\min\left(\rho_t A_t,\ \text{clip}(\rho_t,\ 1-\epsilon,\ 1+\epsilon) A_t\right)\right], \qquad \rho_t = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_{\text{old}}}(a_t \mid s_t)},
+\end{equation}
+combined with an MSE value loss and an entropy bonus, is optimized jointly each update. Every rollout ($n_{\text{steps}}=2048$ transitions per seat) is collected once under the current policy, trained on for a fixed number of epochs, then discarded -- PPO is strictly on-policy, so old rollouts are never replayed.
+
+\textbf{Shared vs.\ independent policy.} When the policy is shared, both seats' rollout data are pooled into a single batch for one network update per PPO step; when independent, each seat has its own separate network and optimizer, trained only on its own seat's experience. Both modes are implemented in the same agent class, toggled by one flag -- this is exactly what the independent-policy ablation (Section~\ref{sec:ablation-shared}) isolates.
+
+\section{Implementation}
+\label{sec:implementation}
+
+Table~\ref{tab:hyperparams} lists the fixed hyperparameters, identical across all three layouts and every run in this report except where an ablation explicitly varies one specific setting (policy-sharing mode, reward shaping, or curriculum initialization) -- per the assignment's constraint that the core algorithm/hyperparameters must not be tuned per layout.
+
+\begin{table}[htbp]
+  \begin{center}
+  \begin{tabular}{lr}
+    \toprule
+    Hyperparameter & Value \\
+    \midrule
+    Learning rate (Adam)       & $3\times10^{-4}$ \\
+    Discount $\gamma$          & 0.99 \\
+    GAE $\lambda$              & 0.95 \\
+    Clip range $\epsilon$      & 0.2 \\
+    Value loss coefficient     & 0.5 \\
+    Entropy coefficient        & 0.01 \\
+    Max gradient norm          & 0.5 \\
+    Rollout length (per seat)  & 2048 \\
+    Update epochs per rollout  & 4 \\
+    Minibatch size             & 256 \\
+    Hidden dimension           & 128 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \caption{Fixed PPO hyperparameters, identical across all 3 layouts.}
+  \label{tab:hyperparams}
+\end{table}
+
+\textbf{Challenge: reward re-alignment is easy to get silently wrong.} As noted in Section~\ref{sec:env}, \texttt{env.agent\_idx} is randomized every episode and only \texttt{both\_agent\_obs} is pre-reordered by the environment; the auxiliary \texttt{shaped\_r\_by\_agent} array is not. An early implementation that indexed the shaped reward directly by seat number (rather than by \texttt{agent\_idx}) would silently assign roughly half of all shaping credit to the wrong agent, with no exception or crash to reveal the bug -- only subtly worse and inconsistent learning. This was caught by a dedicated unit test asserting the realigned reward always equals the raw \texttt{shaped\_r\_by\_agent} entry matching the \emph{current} \texttt{agent\_idx}, run before any training.
+
+\section{Experiments and Results}
+\label{sec:experiments}
+
+\subsection{Training Curves and Post-Training Evaluation}
+
+Figure~\ref{fig:training} shows the primary approach's training curves (100-episode moving average of soups delivered) for all three layouts. \texttt{cramped\_room} (5000 episodes) and \texttt{coordination\_ring} (8000 episodes) both learn smoothly, reaching 10.84 and 9.87 soups/episode respectively -- well above the assignment's suggested $\geq 7$ target. \texttt{counter\_circuit\_o\_1order} (10000 episodes) never delivers a single soup.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.95\linewidth]{plots/training_curves.png}
+  \caption{Training curves, all 3 layouts, primary shared-policy approach (100-episode moving average).}
+  \label{fig:training}
+\end{figure}
+
+Figure~\ref{fig:eval} shows the required post-training performance graph: each trained checkpoint run for 100 consecutive evaluation episodes (stochastic action sampling, matching training-time behavior). Results closely track the training-time numbers: \texttt{cramped\_room} 10.83, \texttt{coordination\_ring} 9.59, \texttt{counter\_circuit\_o\_1order} cold start 0.00, and (see Section~\ref{sec:ablation-curriculum}) the curriculum-trained \texttt{counter\_circuit\_o\_1order} checkpoint 8.00.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.95\linewidth]{plots/eval_performance.png}
+  \caption{Post-training performance, 100 consecutive evaluation episodes per checkpoint.}
+  \label{fig:eval}
+\end{figure}
+
+\subsection{Additional Metrics: Per-Event Behavior}
+
+Figure~\ref{fig:events} plots rolling-mean per-episode counts of built-in environment events (onion pickup, dish pickup, soup delivery, and their corresponding drops) across training, for all three layouts. These reveal not just \emph{whether} a layout was solved but \emph{what the failed policy was actually doing}: on \texttt{counter\_circuit\_o\_1order}, onion-pickup rate plateaus around 8/episode while dish-pickup and soup-delivery stay at essentially zero -- the agents kept doing part of the task (picking up onions) confidently but never chained it into a complete delivery, direct behavioral evidence for the entropy-collapse story in Section~\ref{sec:ablation-curriculum}.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.95\linewidth]{plots/event_metrics.png}
+  \caption{Rolling-mean per-episode event counts, all 3 layouts, primary approach.}
+  \label{fig:events}
+\end{figure}
+
+\clearpage
+
+\subsection{Ablation: Curriculum Learning Fixes the counter\_circuit\_o\_1order Failure}
+\label{sec:ablation-curriculum}
+
+Cold-start PPO's policy entropy on \texttt{counter\_circuit\_o\_1order} collapses from $\sim$1.78 (near-uniform over 6 actions) to $\sim$0.2--0.3 within the first $\sim$1500 of 10000 episodes, while soup deliveries remain at exactly zero for the entire run -- a premature-convergence failure: the shared policy locks onto a confident but unproductive behavior before ever discovering the sparse delivery reward, which on this layout requires a longer, cross-counter coordination sequence than either other layout.
+
+Curriculum warm-starting \texttt{counter\_circuit\_o\_1order} from the completed \texttt{cramped\_room} checkpoint (loading only the network weights, not the optimizer state, before training proceeds as ordinary on-policy PPO -- every stage is still fully RL-trained, no scripted/heuristic bootstrapping) fixes this, but not immediately: soup delivery stays at zero until episode 6740 ($\sim$67\% through the first 10000-episode budget), then climbs rapidly. The warm-started policy already has cramped\_room's sub-skills (pick up onion, place in pot, pick up dish, deliver); once random exploration produces one fully-coordinated success, PPO's policy gradient sharply reinforces that trajectory, producing the S-curve in Figure~\ref{fig:curriculum}.
+
+To check whether performance would keep improving, this run was repeatedly extended -- each extension warm-started from the previous extension's own final checkpoint, same fixed hyperparameters throughout (Table~\ref{tab:curriculum-chain}). Performance climbed steadily through 14000 cumulative episodes, crossed the $\geq 7$ target, then plateaued at $\sim$7.7--7.8 soups/episode for the final $\sim$5000 episodes -- confirmed as a genuine plateau (not merely a pause) by two further extensions (3000 and 2000 episodes) both landing in the same narrow band.
+
+\begin{table}[htbp]
+  \begin{center}
+  \begin{tabular}{lrrr}
+    \toprule
+    Segment & Episodes & Cumulative & Mean soups/ep (last 200) \\
+    \midrule
+    Original curriculum run & 10000 & 10000 & 5.79 \\
+    +1000 & 1000 & 11000 & 5.97 \\
+    +1000 & 1000 & 12000 & 6.49 \\
+    +1000 & 1000 & 13000 & 6.91 \\
+    +1000 & 1000 & 14000 & 7.07 \\
+    +3000 & 3000 & 17000 & 7.75 \\
+    +2000 & 2000 & 19000 & \textbf{7.76} \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \caption{The curriculum-chain extension sequence for \texttt{counter\_circuit\_o\_1order}.}
+  \label{tab:curriculum-chain}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.85\linewidth]{plots/curriculum_comparison.png}
+  \caption{\texttt{counter\_circuit\_o\_1order}: cold start (permanently at 0) vs.\ the full curriculum chain.}
+  \label{fig:curriculum}
+\end{figure}
+
+Figure~\ref{fig:curriculum-diag} additionally plots per-update soups/entropy/policy-loss/value-loss for the later chain segments (cumulative episodes 11000--19000, the only segments run with console output captured to a log file). Entropy stabilizes around $\sim$0.4 rather than collapsing toward zero, consistent with the policy having settled into a genuine, still-somewhat-stochastic equilibrium rather than a degenerate one.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.95\linewidth]{plots/curriculum_diagnostics.png}
+  \caption{Curriculum chain diagnostics (cumulative episodes 11000--19000).}
+  \label{fig:curriculum-diag}
+\end{figure}
+
+\clearpage
+
+\subsection{Ablation: Independent vs.\ Shared Policy}
+\label{sec:ablation-shared}
+
+Table~\ref{tab:independent} and Figure~\ref{fig:independent} compare the primary shared-policy approach against independent (non-shared) policies, 2000 episodes/layout (note: not budget-matched against the primary run's larger per-layout budgets). Independent policy learns visibly slower on both layouts the primary approach solves -- consistent with the shared network effectively seeing twice the training signal per real episode (both seats' data update the same network) versus each independent network only ever learning from its own seat's half.
+
+\begin{table}[htbp]
+  \begin{center}
+  \begin{tabular}{lrr}
+    \toprule
+    Layout & Independent (2000 ep) & Shared/primary \\
+    \midrule
+    \texttt{cramped\_room}     & 4.17 & 10.84 (5000 ep) \\
+    \texttt{coordination\_ring} & 2.81 & 9.87 (8000 ep) \\
+    \texttt{counter\_circuit\_o\_1order} & 0.00 & 0.00 (cold start) \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \caption{Mean soups/episode (last 200), independent vs.\ shared policy.}
+  \label{tab:independent}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.95\linewidth]{plots/independent_policy_comparison.png}
+  \caption{Shared (primary) vs.\ independent-policy training curves, all 3 layouts.}
+  \label{fig:independent}
+\end{figure}
+
+\subsection{Ablation: Reward Shaping vs.\ Sparse-Only Reward}
+\label{sec:ablation-shaping}
+
+Table~\ref{tab:shaping} and Figure~\ref{fig:shaping} compare the shaped-reward primary approach against a sparse-reward-only ablation (2000 episodes/layout). The result is stronger than expected: \textbf{without shaping, all three layouts fail completely}, including \texttt{cramped\_room}, which the shaped primary run solves quickly and smoothly. This suggests shaping is not merely faster here but effectively necessary for learning to occur at all within a practical episode budget -- the same underlying mechanism as the \texttt{counter\_circuit\_o\_1order} cold-start failure (Section~\ref{sec:ablation-curriculum}): without any partial-credit signal, the sparse $+20$-per-soup reward is too rare for random exploration to reliably discover before policy entropy collapses.
+
+\begin{table}[htbp]
+  \begin{center}
+  \begin{tabular}{lrr}
+    \toprule
+    Layout & Sparse only (2000 ep) & Shaped/primary \\
+    \midrule
+    \texttt{cramped\_room}     & 0.00 & 10.84 \\
+    \texttt{coordination\_ring} & 0.00 & 9.87 \\
+    \texttt{counter\_circuit\_o\_1order} & 0.00 & 0.00 (cold start) \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \caption{Mean soups/episode (last 200), sparse-only vs.\ shaped reward.}
+  \label{tab:shaping}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.95\linewidth]{plots/reward_shaping_comparison.png}
+  \caption{Shaped (primary) vs.\ sparse-only reward training curves, all 3 layouts.}
+  \label{fig:shaping}
+\end{figure}
+
+\clearpage
+
+\section{Discussion and Conclusion}
+\label{sec:conclusion}
+
+\textbf{What worked.} Self-play PPO with a shared policy and reward shaping solves 2 of 3 layouts smoothly from a cold start, both well above the $\geq 7$ soups/episode target. For the one layout it fails on, curriculum warm-starting from an easier layout's checkpoint -- still fully RL-trained at every stage -- recovers a strong result ($\sim$7.7--7.8 soups/episode) without changing any core hyperparameter.
+
+\textbf{What didn't work, and what could work better.} Cold-start PPO on \texttt{counter\_circuit\_o\_1order} fails via premature entropy collapse before discovering the layout's required cross-counter coordination pattern. Both ablations confirm the primary design choices were load-bearing, not incidental: independent policies learn measurably slower, and sparse-only reward causes total failure everywhere, not just on the hard layout. A likely further improvement -- not attempted here, to respect the fixed-hyperparameter constraint within the primary approach -- would be an entropy-coefficient increase or an explicit annealing schedule specifically as a fourth ablation, to test whether the \texttt{counter\_circuit\_o\_1order} cold-start failure is avoidable without curriculum learning at all.
+
+\textbf{Pitfalls encountered.} Several were purely engineering, not algorithmic: (1) a shell-script relative-path bug silently wrote results one directory too deep, initially misdiagnosed as an OS-level crash losing data, when the data had in fact never been lost, only misplaced; (2) the WSL2 development environment froze overnight during an unattended run (traced to the host, not the training code, and fixed by disabling sleep/hibernate); (3) launching two ablation scripts in parallel corrupted a shared, globally-cached environment asset file via a race condition with no locking, crashing one run -- fixed by never running training scripts concurrently. None of these affected the validity of final results, but all cost real debugging time.
+
+\textbf{With more time.} Priorities would be: (1) an entropy-coefficient ablation to test whether curriculum learning is strictly necessary for \texttt{counter\_circuit\_o\_1order} or whether more exploration alone suffices; (2) multiple random seeds per configuration to separate genuine effects from run-to-run variance, particularly for the independent-policy and reward-shaping ablations, which were each only run once; (3) a CTDE baseline (e.g.\ QMIX or MAPPO) for direct comparison against self-play PPO on the same layouts; (4) vectorized/parallel environment stepping to reduce the substantial wall-clock cost of the single-threaded environment simulation, which dominated training time far more than network computation.
+
+\subsubsection*{Acknowledgements}
+Claude (Anthropic) was used as an AI coding and writing assistant throughout implementation, debugging, and portions of this report.
+
+\bibliography{main}
+\bibliographystyle{rlc}
+
+\end{document}
