@@ -15,6 +15,8 @@ ablations/             one subfolder per ablation, each with its own run.sh
 plots/                  plotting scripts, one subfolder per plot
 visualize/               renders a trained checkpoint's gameplay to PNG/GIF
 results/                 all generated output (gitignored where large/binary)
+old_specs/                archived reference material (original problem PDF,
+                            starter notebook) -- not needed to run anything
 ```
 
 ## Commands

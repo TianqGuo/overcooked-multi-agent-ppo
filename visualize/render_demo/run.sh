@@ -5,8 +5,8 @@
 #   Renders a trained PPO checkpoint playing one episode of the given
 #   Overcooked layout into PNG frames + an animated GIF, using the same
 #   NNPolicy/AgentEvaluator/StateVisualizer pipeline as
-#   p3_fall_2023/OvercookedStudentNotebook.ipynb (cells 4-5), for a demo
-#   recording of the agent in action.
+#   old_specs/p3_fall_2023/OvercookedStudentNotebook.ipynb (cells 4-5), for a
+#   demo recording of the agent in action.
 # OUTPUT:  results/visualize/<layout>/frames/*.png and
 #          results/visualize/<layout>/demo.gif (unless --results-dir given).
 # NOTES:   Pure inference on an existing checkpoint -- no training/
