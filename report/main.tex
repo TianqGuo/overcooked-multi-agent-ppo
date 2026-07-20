@@ -24,9 +24,7 @@
   \par\vskip 1.5em}
 \makeatother
 
-\title{Self-Play PPO for Overcooked\\[4pt]
-  {\normalsize \texttt{git: 04939c964e58d1ee0f323d5eb01e6fb15c87005f}}
-}
+\title{Self-Play PPO for Overcooked}
 
 \author{
   Tianquan Guo
@@ -45,9 +43,7 @@ This project implements self-play Proximal Policy Optimization (PPO) with a sing
 
 Overcooked-v0~\citep{carroll2019} is a two-player, fully-cooperative gridworld: two agents must coordinate to prepare and deliver onion soups (fetch onions, place them in a pot, wait for cooking, plate the soup, deliver it) within a fixed 400-step episode, on one of several kitchen layouts with different physical coordination requirements. This project implements self-play PPO~\citep{schulman2017} with a single policy shared by both agents, trained under one fixed algorithm/hyperparameter set across all three required layouts (\texttt{cramped\_room}, \texttt{coordination\_ring}, \texttt{counter\_circuit\_o\_1order}), plus three ablations isolating specific design choices: curriculum warm-starting, policy sharing, and reward shaping.
 
-\textbf{Why self-play PPO with a shared policy.} The task is symmetric and fully cooperative -- both agents want the same outcome and either agent could occupy either seat -- so a single shared policy is a natural fit: it doubles the effective training data per environment step (every transition, from either seat, updates the same network) and removes any need for agent-identity-conditioned coordination machinery. Compared to independent per-agent policies (e.g. independent PQ-learning/independent PPO), a shared policy avoids each agent treating the other as part of a non-stationary environment during early training. Compared to full centralized-training-decentralized-execution (CTDE) methods purpose-built for cooperative MARL -- COMA~\citep{foerster2017}, MADDPG~\citep{lowe2017}, QMIX~\citep{rashid2018} -- self-play PPO is substantially simpler to implement correctly while still being asymptotically capable of learning coordinated behavior purely through shared experience, which matters given the assignment's single-fixed-algorithm-across-layouts constraint and the honor-code prohibition on using an existing MARL library.
-
-Git hash for the code accompanying this report: \texttt{04939c964e58d1ee0f323d5eb01e6fb15c87005f}. Video walkthrough: \textit{(link to be added)}.
+\textbf{Why self-play PPO with a shared policy.} The task is symmetric and fully cooperative -- both agents want the same outcome and either agent could occupy either seat -- so a single shared policy is a natural fit: it doubles the effective training data per environment step (every transition, from either seat, updates the same network) and removes any need for agent-identity-conditioned coordination machinery. Compared to independent per-agent policies (e.g. independent PQ-learning/independent PPO), a shared policy avoids each agent treating the other as part of a non-stationary environment during early training. Compared to full centralized-training-decentralized-execution (CTDE) methods purpose-built for cooperative MARL -- COMA~\citep{foerster2017}, MADDPG~\citep{lowe2017}, QMIX~\citep{rashid2018} -- self-play PPO is substantially simpler to implement correctly while still being asymptotically capable of learning coordinated behavior purely through shared experience, which matters given the project's single-fixed-algorithm-across-layouts design constraint and the goal of implementing the core algorithm from scratch rather than relying on an existing MARL library.
 
 \section{Environment}
 \label{sec:env}
@@ -106,7 +102,7 @@ with $c_1 = 0.5$ (value loss coefficient) and $c_2 = 0.01$ (entropy coefficient,
 \section{Implementation}
 \label{sec:implementation}
 
-Table~\ref{tab:hyperparams} lists the fixed hyperparameters, identical across all three layouts and every run in this report except where an ablation explicitly varies one specific setting (policy-sharing mode, reward shaping, or curriculum initialization) -- per the assignment's constraint that the core algorithm/hyperparameters must not be tuned per layout.
+Table~\ref{tab:hyperparams} lists the fixed hyperparameters, identical across all three layouts and every run in this report except where an ablation explicitly varies one specific setting (policy-sharing mode, reward shaping, or curriculum initialization) -- per the design constraint that the core algorithm/hyperparameters must not be tuned per layout.
 
 \begin{table}[htbp]
   \begin{center}
@@ -139,7 +135,7 @@ Table~\ref{tab:hyperparams} lists the fixed hyperparameters, identical across al
 
 \subsection{Training Curves and Post-Training Evaluation}
 
-Figure~\ref{fig:training} shows the primary approach's training curves (100-episode moving average of soups delivered) for all three layouts. \texttt{cramped\_room} (5000 episodes) and \texttt{coordination\_ring} (8000 episodes) both learn smoothly, reaching 10.84 and 9.87 soups/episode respectively -- well above the assignment's suggested $\geq 7$ target. \texttt{counter\_circuit\_o\_1order} (10000 episodes) never delivers a single soup.
+Figure~\ref{fig:training} shows the primary approach's training curves (100-episode moving average of soups delivered) for all three layouts. \texttt{cramped\_room} (5000 episodes) and \texttt{coordination\_ring} (8000 episodes) both learn smoothly, reaching 10.84 and 9.87 soups/episode respectively -- well above the $\geq 7$ soups/episode target. \texttt{counter\_circuit\_o\_1order} (10000 episodes) never delivers a single soup.
 
 \begin{figure}[ht]
   \centering
