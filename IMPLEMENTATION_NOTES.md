@@ -206,17 +206,28 @@ one reduces to a single flag whose effect is already understood:
   ablation script just applies it in the specific "easy layout ->
   hard layout" direction as its intended experiment.
 
-**Status as of this writing: only the curriculum ablation has actually been
-trained with a real episode budget** (see `README.md`'s results table/chain).
-`independent_policy` and `reward_shaping` were built and functionally
-smoke-tested (`--episodes 2`, output cleaned up afterward) but never run for
-real -- `results/ablations/independent_policy/` and
-`results/ablations/reward_shaping/` don't exist yet. The plots in
-`results/plots/` correspondingly cover only the primary approach (all 3
-layouts, cold start) plus the curriculum ablation (only for
-`counter_circuit_o_1order`, the one layout that needed it) -- nothing about
-shared-vs-independent policy or shaped-vs-sparse reward has been visualized,
-because those runs haven't happened yet.
+**Status as of this writing: all 3 ablations have real training data**
+(see `README.md`'s results tables for exact numbers and plots).
+`independent_policy` and `reward_shaping` were initially only smoke-tested
+(`--episodes 2`) before being run for real later, 2000 episodes/layout each.
+Headline results: independent policy learns noticeably slower than shared
+policy on both layouts the primary approach succeeds on; sparse-only reward
+(no shaping) causes **complete failure on all 3 layouts**, including
+`cramped_room`, which the shaped primary run solves easily -- a stronger
+result than expected, suggesting shaping isn't just faster here but
+necessary for learning to occur at all within a reasonable budget.
+
+One operational hazard worth remembering: `independent_policy/run.sh` and
+`reward_shaping/run.sh` were first launched in parallel to save wall-clock
+time, which crashed `independent_policy` with
+`_pickle.UnpicklingError: pickle data was truncated`. Root cause:
+`overcooked_ai_py` caches each layout's "motion planner" as a pickle file
+inside the venv's own site-packages directory (shared globally across every
+process using that venv, not per-run, with no file locking), and both
+scripts process layouts in the same order (`cramped_room` first), so both
+processes tried to compute-and-write the same cache file at nearly the same
+moment. Fix: never run more than one training script at a time. See
+`README.md`'s Problems/troubleshooting section for the full writeup.
 
 ## 8. What `cramped_room` / `coordination_ring` / `counter_circuit_o_1order` are
 

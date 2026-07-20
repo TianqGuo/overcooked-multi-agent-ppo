@@ -13,6 +13,7 @@ ppo/agent/            ActorCritic network, rollout buffer (GAE), PPOAgent
 ppo/train/             train.py / eval.py + shell runners
 ablations/             one subfolder per ablation, each with its own run.sh
 plots/                  plotting scripts, one subfolder per plot
+visualize/               renders a trained checkpoint's gameplay to PNG/GIF
 results/                 all generated output (gitignored where large/binary)
 ```
 
@@ -40,19 +41,32 @@ Evaluate a checkpoint over >=100 episodes:
     --checkpoint results/ppo/cramped_room/shared/checkpoint_final.pt --episodes 100
 ```
 
-Ablations:
+Ablations (each defaults to 2000 episodes/layout internally; override with an
+extra `--episodes N`). **Never run more than one of these at the same time**
+-- see the pickle-cache race note in Problems/troubleshooting below:
 ```bash
-./ablations/independent_policy/run.sh --episodes 5000
-./ablations/reward_shaping/run.sh --episodes 5000
-./ablations/curriculum/run.sh --episodes 5000
+./ablations/independent_policy/run.sh
+./ablations/reward_shaping/run.sh
+./ablations/curriculum/run.sh
 ```
 
 Plots (see `plots/` for details):
 ```bash
-./plots/training_curves/run.sh          # results/plots/training_curves.png
-./plots/curriculum_comparison/run.sh    # results/plots/curriculum_comparison.png
-./plots/event_metrics/run.sh            # results/plots/event_metrics.png
-./plots/curriculum_diagnostics/run.sh   # results/plots/curriculum_diagnostics.png
+./plots/training_curves/run.sh                  # results/plots/training_curves.png
+./plots/eval_performance/run.sh                  # results/plots/eval_performance.png
+./plots/event_metrics/run.sh                     # results/plots/event_metrics.png
+./plots/curriculum_comparison/run.sh             # results/plots/curriculum_comparison.png
+./plots/curriculum_diagnostics/run.sh            # results/plots/curriculum_diagnostics.png
+./plots/independent_policy_comparison/run.sh     # results/plots/independent_policy_comparison.png
+./plots/reward_shaping_comparison/run.sh         # results/plots/reward_shaping_comparison.png
+```
+
+Demo/visualization (renders a trained checkpoint's gameplay to PNG frames +
+an animated GIF -- for Requirements.md 4.3's video "demo recording of your
+agent in action"; pure inference, no training involved):
+```bash
+./visualize/render_demo/run.sh --layout cramped_room \
+    --checkpoint results/ppo/cramped_room/shared/checkpoint_final.pt
 ```
 
 For long runs, always background + redirect output so progress survives a
@@ -74,7 +88,20 @@ n_steps=2048, hidden_dim=128, update_epochs=4, minibatch_size=256`.
 | `counter_circuit_o_1order` (cold start) | 10000 | **0.00** | never delivered a single soup -- see below |
 | `counter_circuit_o_1order` (curriculum, warm-started from `cramped_room`, chained extensions) | 19000 total | **~7.7-7.8** (plateau) | broke through at episode 6740, see below |
 
+100-episode post-training eval (stochastic action sampling, same as
+training -- no `--deterministic`) closely tracks the training-time numbers
+above: `cramped_room` 10.83, `coordination_ring` 9.59,
+`counter_circuit_o_1order` cold start 0.00, curriculum-trained 8.00 -- see
+`eval_performance.png` below.
+
 ![Training curves for all 3 layouts](results/plots/training_curves.png)
+
+Required post-training performance graph (Requirements.md Section 3:
+"performance of your trained agent on each layout over at least 100
+consecutive episodes") -- 100 real evaluation episodes per checkpoint, no
+retraining, run via `ppo/train/eval.sh`:
+
+![Post-training performance over 100 consecutive evaluation episodes](results/plots/eval_performance.png)
 
 ![Cold start vs curriculum warm start](results/plots/curriculum_comparison.png)
 
@@ -145,6 +172,56 @@ log (`log_file.txt`) was lost partway through this project, so no
 loss/entropy curves are available for them either -- only the per-episode
 event counts in `event_metrics.png`.
 
+### Independent policy vs. shared policy
+
+`ablations/independent_policy/run.sh`, 2000 episodes/layout (all other
+hyperparameters identical to the primary run):
+
+| Layout | Independent-policy mean soups/ep (last 200) | Primary (shared) mean soups/ep (last 200) |
+|---|---|---|
+| `cramped_room` | 4.17 | 10.84 (at a larger 5000-episode budget) |
+| `coordination_ring` | 2.81 | 9.87 (at a larger 8000-episode budget) |
+| `counter_circuit_o_1order` | 0.00 | 0.00 (cold start) |
+
+![Shared policy vs independent policy training curves](results/plots/independent_policy_comparison.png)
+
+Independent policy clearly learns slower on both layouts where the primary
+approach succeeds -- consistent with the mechanism difference: shared policy
+pools both seats' rollout data into one network update per PPO step (`ppo_agent.py`'s
+`update()`, `streams=[0, 1]`), so the single shared network effectively sees
+twice the training signal per real episode collected, while each independent
+network only ever learns from its own seat's half of the data. Note the
+comparison isn't budget-matched (ablations use a fixed 2000-episode budget
+across all layouts, vs. the primary run's larger per-layout budgets), so
+part of the gap is fewer episodes, not just independence itself -- but the
+learning-curve *shape* in the plot (independent visibly lagging behind
+shared throughout, not just ending lower) suggests independence itself is
+also a real, separate effect, not solely the smaller budget.
+
+### Reward shaping vs. sparse-only reward
+
+`ablations/reward_shaping/run.sh`, 2000 episodes/layout, `--no-reward-shaping`
+(sparse team reward only -- no partial credit for onion pickup, pot
+placement, dish pickup, etc.):
+
+| Layout | Sparse-only mean soups/ep (last 200) | Primary (shaped) mean soups/ep (last 200) |
+|---|---|---|
+| `cramped_room` | 0.00 | 10.84 |
+| `coordination_ring` | 0.00 | 9.87 |
+| `counter_circuit_o_1order` | 0.00 | 0.00 (cold start) |
+
+![Shaped reward vs sparse-only reward training curves](results/plots/reward_shaping_comparison.png)
+
+Striking result: **without reward shaping, all 3 layouts failed completely**
+within the 2000-episode budget -- including `cramped_room`, which the primary
+(shaped) run solves smoothly and quickly. This is a stronger result than
+just "shaping is faster" -- for this PPO setup, shaping looks necessary for
+learning to happen at all within a reasonable budget, not merely helpful.
+Same underlying mechanism as the `counter_circuit_o_1order` cold-start
+failure above: without any partial-credit signal, the sparse +20-per-soup
+reward is too rare for random exploration to reliably discover before the
+policy's entropy collapses.
+
 ## Problems / troubleshooting
 
 - **gym/pygame/pkg_resources warnings on every run** -- cosmetic, from
@@ -196,3 +273,18 @@ event counts in `event_metrics.png`.
   `training_log.csv`, which is always written regardless of console
   redirection. Lesson applied going forward: always background + redirect
   long runs (`> some_log.txt 2>&1`), as already noted above.
+- **Running two ablations in parallel crashed one of them with
+  `_pickle.UnpicklingError: pickle data was truncated`** -- `overcooked_ai_py`
+  caches each layout's "motion planner" as a pickle file *inside the venv's
+  site-packages* (`.venv/lib/python3.8/site-packages/overcooked_ai_py/data/planners/<layout>_mp.pkl`),
+  shared globally across every process using this venv, not per-run, with no
+  file locking. `independent_policy/run.sh` and `reward_shaping/run.sh` both
+  process layouts in the same order (`cramped_room` first), so launching
+  them at the same time meant both processes tried to compute-and-write the
+  same cache file at nearly the same moment; one process's write got caught
+  mid-flight by another's read, truncating it. Fixed by never running more
+  than one training script at a time (confirmed the cache was left in a
+  valid state afterward by constructing the env through the real code path,
+  not just checking the raw pickle). No code change was needed or made --
+  this is an inherent property of the vendored library's caching, not a bug
+  in our code.
