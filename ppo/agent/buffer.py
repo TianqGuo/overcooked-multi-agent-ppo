@@ -1,8 +1,8 @@
 """On-policy rollout buffer with GAE, for 2 parallel trajectory streams (one
 per Overcooked seat).
 
-Overcooked episodes always end via the fixed 400-step horizon (Requirements.md
-2.2: "no termination conditions"), never a true absorbing state. Zeroing the
+Overcooked episodes always end via the fixed 400-step horizon (truncation,
+no early termination condition), never a true absorbing state. Zeroing the
 GAE bootstrap at every episode boundary would therefore introduce bias (the
 well-known issue with time limits in RL). Instead, `compute_gae` always
 bootstraps through episode boundaries using the value function; `dones` is

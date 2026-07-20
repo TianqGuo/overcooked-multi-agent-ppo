@@ -1,8 +1,6 @@
 """
 Plots rolling-mean soups/episode across training for all 3 required layouts,
-from their primary (cold-start, shared-policy) training logs. This is the
-required training-curve-across-all-3-layouts deliverable (Requirements.md
-Section 3).
+from their primary (cold-start, shared-policy) training logs.
 """
 import argparse
 from pathlib import Path

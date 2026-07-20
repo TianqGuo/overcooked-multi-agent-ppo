@@ -1,9 +1,8 @@
 """
 Plots post-training performance (soups delivered per episode) over >=100
-consecutive evaluation episodes, per layout -- Requirements.md Section 3's
-required "performance of your trained agent on each layout over at least
-100 consecutive episodes" graph, combined into one figure per its own
-suggestion.
+consecutive evaluation episodes, per layout -- trained-agent performance on
+each layout over at least 100 consecutive episodes, combined into one
+figure.
 
 Includes both the primary (cold-start) counter_circuit_o_1order result and
 the curriculum-trained one, since the primary approach alone delivers zero

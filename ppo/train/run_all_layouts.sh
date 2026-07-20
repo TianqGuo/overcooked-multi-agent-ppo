@@ -5,10 +5,9 @@
 #          EPISODES_CRAMPED=100 EPISODES_COORDINATION=100 EPISODES_COUNTER=100 ./run_all_layouts.sh
 # WHAT IT DOES:
 #   Runs the primary self-play PPO (shared policy) training approach
-#   sequentially on all 3 required layouts (Requirements.md 2.1). Every
-#   layout uses the same fixed hyperparameters -- only --episodes is allowed
-#   to vary per layout, per the "single algorithm, single hyperparameter set"
-#   constraint.
+#   sequentially on all 3 required layouts. Every layout uses the same fixed
+#   hyperparameters -- only --episodes is allowed to vary per layout, per the
+#   "single algorithm, single hyperparameter set" design constraint.
 # OUTPUT:  results/ppo/<layout>/shared/{checkpoint_final.pt,training_log.csv,config.json}
 #          for cramped_room, coordination_ring, counter_circuit_o_1order.
 # NOTES:   Layouts run sequentially (not in parallel) to avoid CPU contention

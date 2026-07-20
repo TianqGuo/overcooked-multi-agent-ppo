@@ -3,7 +3,7 @@
 Notes from a detailed code-review discussion of the PPO implementation --
 what each piece does, why it's structured this way, and common points of
 confusion when reading it for the first time. See `README.md` for setup/
-commands/results and `Requirements.md` for the assignment spec.
+commands/results and `SPEC.md` for the full problem specification.
 
 ## 1. `ppo/agent/networks.py` -- `ActorCritic`
 
@@ -19,7 +19,8 @@ more parameter-efficient.
 
 Orthogonal init with a small gain (`0.01`) specifically on the policy head
 means the initial policy starts close to uniform-random rather than
-confidently-wrong (`_orthogonal_init`, permitted by Requirements.md 2.7).
+confidently-wrong (`_orthogonal_init`, a standard PPO initialization
+choice).
 
 **Do not confuse this with `shared_policy` in `PPOAgent`** -- that's a
 different kind of sharing (the two *players* using the same `ActorCritic`
@@ -37,8 +38,8 @@ needs a clean per-agent trajectory (seat 0's reward/value sequence can't be
 interleaved with seat 1's).
 
 **`compute_gae` never masks on `done`.** Overcooked episodes always end via
-the fixed 400-step horizon (a truncation), never a true terminal state
-(Requirements.md 2.2). Zeroing the GAE bootstrap at episode boundaries would
+the fixed 400-step horizon (a truncation), never a true terminal state.
+Zeroing the GAE bootstrap at episode boundaries would
 introduce the well-known "time limits in RL" bias; instead the value
 function is always bootstrapped through episode boundaries. `dones` is
 stored only so `train.py` can segment the stream into episodes for logging,
@@ -236,7 +237,7 @@ not algorithms or hyperparameters. Defined as `REQUIRED_LAYOUTS` in
 `envs/wrapper/overcooked_env.py`, used as `--layout` choices in `train.py`,
 and loaded via `OvercookedGridworld.from_layout_name(layout, ...)`. Every
 approach (primary run and every ablation) trains/evaluates separately on
-all 3, since the assignment requires results on all 3.
+all 3, since the project's goal requires results on all 3.
 
 They differ physically, which is why difficulty differs so much:
 - **`cramped_room`**: small single room, both agents can reach every

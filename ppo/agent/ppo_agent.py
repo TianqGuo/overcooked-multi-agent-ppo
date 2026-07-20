@@ -1,10 +1,10 @@
 """Self-play-capable PPO agent for 2-player Overcooked.
 
 shared_policy=True  -> a single ActorCritic is used (and updated) for both
-    seats (obs index 0 and 1). This is the primary approach: Requirements.md
-    2.1 requires a single algorithm/hyperparameter set across all 3 layouts,
-    and parameter sharing across symmetric agents is what makes self-play
-    with a single network well-defined here.
+    seats (obs index 0 and 1). This is the primary approach: a single
+    algorithm/hyperparameter set is used across all 3 layouts, and parameter
+    sharing across symmetric agents is what makes self-play with a single
+    network well-defined here.
 shared_policy=False -> two independent ActorCritic networks, one per seat,
     each trained only on its own seat's experience. Used for the
     independent-policy ablation to isolate the effect of parameter sharing.

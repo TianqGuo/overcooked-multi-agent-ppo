@@ -4,8 +4,7 @@ into PNG frames + an animated GIF, using the same
 NNPolicy / AgentEvaluator / StateVisualizer pipeline as
 p3_fall_2023/OvercookedStudentNotebook.ipynb's StudentPolicy (cells 4-5) --
 wired to a real trained PPOAgent instead of that notebook's random-action
-placeholder. For Requirements.md 4.3's video deliverable ("a demo recording
-of your agent in action").
+placeholder. Produces a demo recording of the agent in action.
 
 Pure inference on an existing checkpoint -- no training/retraining involved.
 """

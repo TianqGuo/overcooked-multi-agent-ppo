@@ -4,9 +4,9 @@ pair) on one Overcooked layout.
 
 Hyperparameters (network size, lr, gamma, gae_lambda, clip_eps, entropy/value
 coefficients, rollout length, minibatch size, update epochs) all default to
-the same fixed values regardless of layout, per Requirements.md 2.1's "single
-algorithm, single hyperparameter set" constraint -- only --episodes is
-expected to vary between layouts.
+the same fixed values regardless of layout, per the "single algorithm,
+single hyperparameter set" design constraint -- only --episodes is expected
+to vary between layouts.
 """
 
 import argparse

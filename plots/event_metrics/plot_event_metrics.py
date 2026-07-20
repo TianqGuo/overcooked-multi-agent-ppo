@@ -1,8 +1,7 @@
 """
 Plots rolling-mean per-episode event counts (soup deliveries/drops, dish
-pickups/drops, onion pickups/drops) for all 3 required layouts -- the
-"at least two additional metric graphs" deliverable (Requirements.md
-Section 3).
+pickups/drops, onion pickups/drops) for all 3 required layouts -- additional
+metric graphs beyond the headline soups-delivered curve.
 """
 import argparse
 from pathlib import Path

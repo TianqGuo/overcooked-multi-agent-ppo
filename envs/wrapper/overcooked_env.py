@@ -1,11 +1,10 @@
 """Shared helpers for building the Overcooked-v0 gym env and aligning rewards.
 
-Section 2.5 of Requirements.md warns that `both_agent_obs` returned by
-env.step()/env.reset() is already reordered by env.agent_idx (randomized each
-episode), but anything else in the `info` dict -- including
-`shaped_r_by_agent` -- is NOT. Any info-dict value used for training must be
-reordered the same way `both_agent_obs` is, or shaped-reward credit gets
-assigned to the wrong agent roughly half the time.
+`both_agent_obs` returned by env.step()/env.reset() is already reordered by
+env.agent_idx (randomized each episode), but anything else in the `info`
+dict -- including `shaped_r_by_agent` -- is NOT. Any info-dict value used
+for training must be reordered the same way `both_agent_obs` is, or
+shaped-reward credit gets assigned to the wrong agent roughly half the time.
 """
 
 import gym

@@ -1,9 +1,8 @@
 """
 Evaluate a trained PPO checkpoint on one Overcooked layout over >=100
-consecutive episodes (Requirements.md Section 3's required post-training
-performance graph), logging per-episode soup counts and the same built-in
-event metrics used during training for the "at least two extra metric
-graphs" deliverable.
+consecutive episodes (the post-training performance graph), logging
+per-episode soup counts and the same built-in event metrics used during
+training for the additional metric graphs.
 """
 
 import argparse

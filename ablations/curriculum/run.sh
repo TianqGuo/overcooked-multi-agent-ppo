@@ -6,10 +6,9 @@
 #   curriculum-initializes (warm-starts) coordination_ring and
 #   counter_circuit_o_1order from that checkpoint instead of a fresh random
 #   init, to see whether skills learned on the easy layout transfer. Every
-#   stage is still trained purely via RL from environment interaction, so
-#   this stays within Requirements.md 2.7's prohibited-strategies rule
-#   ("curriculum learning is still permitted, provided that every stage of
-#   the curriculum is itself learned through RL").
+#   stage is still trained purely via RL from environment interaction --
+#   curriculum learning is only valid here because every stage is itself
+#   learned through RL, not initialized from a heuristic or demonstration.
 # OUTPUT:  results/ablations/curriculum/<layout>/...
 # NOTES:   Stage 2 layouts must finish stage 1 first -- this script runs the
 #          3 layouts sequentially, not in parallel. Requires the venv from

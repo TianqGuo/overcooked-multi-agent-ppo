@@ -5,11 +5,11 @@
 #   Creates a Python 3.8 virtual environment (via uv) for Project 3 and installs:
 #     - the pinned packages in requirements.txt
 #     - torch (CPU wheel on machines without an NVIDIA GPU, default wheel otherwise)
-#     - overcooked_ai, pinned to the commit used by the course notebook
+#     - overcooked_ai, pinned to a fixed commit for reproducibility
 # OUTPUT:  .venv/ in the project root, ready to run any ppo/ or ablations/ script.
 # NOTES:
-#   - Overcooked AI is officially supported on Python 3.8 (see Requirements.md 2.4),
-#     so we pin the venv to 3.8 explicitly rather than using whatever python3 is on PATH.
+#   - Overcooked AI is officially supported on Python 3.8, so we pin the venv
+#     to 3.8 explicitly rather than using whatever python3 is on PATH.
 #   - Safe to re-run; uv pip install is idempotent.
 set -e
 cd "$(dirname "$0")"

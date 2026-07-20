@@ -1,9 +1,9 @@
-# CS7642 Project 3 -- Overcooked (Self-Play PPO)
+# Multi-Agent Overcooked -- Self-Play PPO
 
-Self-play PPO with a shared policy, trained on the 3 required Overcooked
-layouts (`cramped_room`, `coordination_ring`, `counter_circuit_o_1order`),
-plus 3 ablations (independent policy, sparse-only reward, curriculum
-warm-start). See `Requirements.md` for the full assignment spec.
+Self-play PPO with a shared policy, trained on 3 Overcooked layouts
+(`cramped_room`, `coordination_ring`, `counter_circuit_o_1order`), plus 3
+ablations (independent policy, sparse-only reward, curriculum warm-start).
+See `SPEC.md` for the full problem specification.
 
 ## Module layout
 
@@ -62,8 +62,8 @@ Plots (see `plots/` for details):
 ```
 
 Demo/visualization (renders a trained checkpoint's gameplay to PNG frames +
-an animated GIF -- for Requirements.md 4.3's video "demo recording of your
-agent in action"; pure inference, no training involved):
+an animated GIF, for a demo recording of the agent in action; pure
+inference, no training involved):
 ```bash
 ./visualize/render_demo/run.sh --layout cramped_room \
     --checkpoint results/ppo/cramped_room/shared/checkpoint_final.pt
@@ -96,10 +96,9 @@ above: `cramped_room` 10.83, `coordination_ring` 9.59,
 
 ![Training curves for all 3 layouts](results/plots/training_curves.png)
 
-Required post-training performance graph (Requirements.md Section 3:
-"performance of your trained agent on each layout over at least 100
-consecutive episodes") -- 100 real evaluation episodes per checkpoint, no
-retraining, run via `ppo/train/eval.sh`:
+Post-training performance graph: trained agent performance on each layout
+over at least 100 consecutive episodes -- 100 real evaluation episodes per
+checkpoint, no retraining, run via `ppo/train/eval.sh`:
 
 ![Post-training performance over 100 consecutive evaluation episodes](results/plots/eval_performance.png)
 
