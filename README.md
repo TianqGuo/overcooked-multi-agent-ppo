@@ -3,7 +3,9 @@
 Self-play PPO with a shared policy, trained on 3 Overcooked layouts
 (`cramped_room`, `coordination_ring`, `counter_circuit_o_1order`), plus 3
 ablations (independent policy, sparse-only reward, curriculum warm-start).
-See `SPEC.md` for the full problem specification.
+See `SPEC.md` for the full problem specification, and
+[`report/Project_report.pdf`](report/Project_report.pdf) for the full
+write-up (algorithm, implementation, experiments, and results).
 
 ## Background: Overcooked, the Game
 
@@ -23,7 +25,7 @@ labor and communicate (or coordinate wordlessly) under pressure.
 
 My wife and I have spent a lot of happy evenings playing through both games
 together -- it's one of our favorite co-op games, precisely because it
-rewards good teamwork as much as individual skill.
+is fun to cooperate well as well as to mess up (most of the time).
 
 **The link to this project**: the environment used here, `Overcooked-AI`
 (Carroll et al., "On the Utility of Learning about Humans for Human-AI
@@ -58,6 +60,8 @@ ablations/             one subfolder per ablation, each with its own run.sh
 plots/                  plotting scripts, one subfolder per plot
 visualize/               renders a trained checkpoint's gameplay to PNG/GIF
 results/                 all generated output (gitignored where large/binary)
+logs/                     saved console logs from long training runs (used
+                            by plots/curriculum_diagnostics)
 old_specs/                archived reference material (original problem PDF,
                             starter notebook) -- not needed to run anything
 ```

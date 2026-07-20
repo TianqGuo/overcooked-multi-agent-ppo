@@ -25,11 +25,11 @@ from plots.common import parse_console_log
 # README.md for how these offsets were derived from the chain's episode
 # budgets (10000 + 1000 + 1000 + 1000 + 1000 + 3000 + 2000).
 SEGMENTS = [
-    ("curriculum_extended2_log.txt", 11000),
-    ("curriculum_extended3_log.txt", 12000),
-    ("curriculum_extended4_log.txt", 13000),
-    ("curriculum_extended5_log.txt", 14000),
-    ("curriculum_extended6_log.txt", 17000),
+    ("logs/curriculum_extended2_log.txt", 11000),
+    ("logs/curriculum_extended3_log.txt", 12000),
+    ("logs/curriculum_extended4_log.txt", 13000),
+    ("logs/curriculum_extended5_log.txt", 14000),
+    ("logs/curriculum_extended6_log.txt", 17000),
 ]
 
 

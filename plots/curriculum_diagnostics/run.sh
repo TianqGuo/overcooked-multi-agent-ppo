@@ -7,9 +7,9 @@
 #   curriculum chain (cumulative episodes 11000-19000), parsed from their
 #   console logs.
 # OUTPUT:  results/plots/curriculum_diagnostics.png (unless --output given).
-# NOTES:   Requires curriculum_extended{2,3,4,5,6}_log.txt at the project
-#          root. Earlier chain segments have no saved console log -- see the
-#          script docstring and README.md for why.
+# NOTES:   Requires logs/curriculum_extended{2,3,4,5,6}_log.txt. Earlier
+#          chain segments have no saved console log -- see the script
+#          docstring and README.md for why.
 set -e
 cd "$(dirname "$0")"
 ROOT="$(cd ../.. && pwd)"
