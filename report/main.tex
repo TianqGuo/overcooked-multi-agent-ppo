@@ -81,15 +81,27 @@ The three required layouts differ physically in a way that turns out to matter e
 \section{Algorithm: Self-Play PPO}
 \label{sec:algorithm}
 
-Both agents share one actor-critic network: a 2-layer Tanh MLP trunk (96 $\to$ 128 $\to$ 128, orthogonal initialization) feeding a 6-way policy-logit head and a scalar value head. Sharing a trunk between actor and critic is the standard PPO design; sharing the \emph{entire} network between both players (rather than each having its own) is the self-play mechanism proper. Advantages are computed with Generalized Advantage Estimation~\citep{schulman2015}:
+Both agents share one actor-critic network: a 2-layer Tanh MLP trunk (96 $\to$ 128 $\to$ 128, orthogonal initialization) feeding a 6-way policy-logit head and a scalar value head. Sharing a trunk between actor and critic is the standard PPO design; sharing the \emph{entire} network between both players (rather than each having its own) is the self-play mechanism proper.
+
+\textbf{Advantage estimation (rollout buffer).} Advantages are computed with Generalized Advantage Estimation~\citep{schulman2015}; the value-function regression target (the ``return'') follows directly from the advantage plus the baseline value it was computed against:
+\begin{align}
+  \delta_t &= r_t + \gamma V(s_{t+1}) - V(s_t), \\
+  A_t &= \delta_t + \gamma\lambda A_{t+1}, \\
+  R_t &= A_t + V(s_t).
+\end{align}
+Since Overcooked episodes end only via horizon truncation, never a true terminal state, the GAE recursion always bootstraps through episode boundaries rather than masking on \texttt{done} -- masking would incorrectly value a mid-game state at zero, the well-known ``time limits in RL'' bias. Advantages are normalized once across the full rollout batch before each update: $\hat{A}_t = (A_t - \mu_A) / (\sigma_A + 10^{-8})$.
+
+\textbf{PPO update.} With $\rho_t = \pi_\theta(a_t \mid s_t) / \pi_{\theta_{\text{old}}}(a_t \mid s_t)$ the importance ratio between the current and rollout-time policy, the clipped-surrogate objective is:
 \begin{equation}
-  \delta_t = r_t + \gamma V(s_{t+1}) - V(s_t), \qquad A_t = \delta_t + \gamma\lambda A_{t+1}.
+  L^{\text{clip}} = \mathbb{E}_t\left[\min\left(\rho_t \hat{A}_t,\ \text{clip}(\rho_t,\ 1-\epsilon,\ 1+\epsilon)\, \hat{A}_t\right)\right].
 \end{equation}
-Since Overcooked episodes end only via horizon truncation, never a true terminal state, the GAE recursion always bootstraps through episode boundaries rather than masking on \texttt{done} -- masking would incorrectly value a mid-game state at zero, the well-known "time limits in RL" bias. The clipped-surrogate PPO objective:
-\begin{equation}
-  L^{\text{clip}} = \mathbb{E}_t\left[\min\left(\rho_t A_t,\ \text{clip}(\rho_t,\ 1-\epsilon,\ 1+\epsilon) A_t\right)\right], \qquad \rho_t = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_{\text{old}}}(a_t \mid s_t)},
-\end{equation}
-combined with an MSE value loss and an entropy bonus, is optimized jointly each update. Every rollout ($n_{\text{steps}}=2048$ transitions per seat) is collected once under the current policy, trained on for a fixed number of epochs, then discarded -- PPO is strictly on-policy, so old rollouts are never replayed.
+This is combined with an MSE value loss against the GAE return and a categorical policy-entropy bonus, both computed from the same forward pass on the same minibatch:
+\begin{align}
+  L^{\text{VF}} &= \mathbb{E}_t\left[\left(V_\theta(s_t) - R_t\right)^2\right], \\
+  S_t &= -\sum_a \pi_\theta(a \mid s_t) \log \pi_\theta(a \mid s_t), \\
+  L &= -L^{\text{clip}} + c_1 L^{\text{VF}} - c_2\, \mathbb{E}_t[S_t],
+\end{align}
+with $c_1 = 0.5$ (value loss coefficient) and $c_2 = 0.01$ (entropy coefficient, Table~\ref{tab:hyperparams}) -- the entropy term is \emph{subtracted}, so higher-entropy (more exploratory) policies lower $L$, encouraging exploration. Every rollout ($n_{\text{steps}}=2048$ transitions per seat) is collected once under the current policy, trained on for \texttt{update\_epochs}$=4$ shuffled passes, then discarded -- PPO is strictly on-policy, so old rollouts are never replayed. Gradients are clipped to a max norm of 0.5 before each optimizer step.
 
 \textbf{Shared vs.\ independent policy.} When the policy is shared, both seats' rollout data are pooled into a single batch for one network update per PPO step; when independent, each seat has its own separate network and optimizer, trained only on its own seat's experience. Both modes are implemented in the same agent class, toggled by one flag -- this is exactly what the independent-policy ablation (Section~\ref{sec:ablation-shared}) isolates.
 
